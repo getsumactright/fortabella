@@ -2,8 +2,10 @@
 
 Latina-owned, bilingual (EN/ES) sticker shop for women who love fitness. Motto: "Strength is
 beauty / La fortaleza es belleza". Instagram @fortabellastickers; domain fortabellashop.com
-(not live yet). Stage: **four demo directions built 2026-11-25, waiting for the client to
-react.** Product brief: `PRODUCT.md`.
+(not live yet). Stage: **the client chose Flor Fuerte (2026-11-30)**; it has been through two
+/impeccable critique + fix rounds (critique reports in `.impeccable/critique/`). The other three
+directions stay as the pitch archive (all four were built 2026-11-25). Product brief: `PRODUCT.md`;
+design system: `DESIGN.md`.
 
 ## Layout
 
@@ -18,6 +20,7 @@ react.** Product brief: `PRODUCT.md`.
 - `shared/css/core.css` — structure shared by all demos; each `theme.css` sets tokens and the look
 - `shared/brand/` — `logo-full.png` (from the client's `Logo_transparent.tiff`), `logo-mark.webp` (no tagline; tagline is set as live text so it reads on dark grounds), `logo-mark-720.webp` (nav), `favicon-64.png`
 - `shared/thumbs/` — hub thumbnails (1440x900 first-screen captures)
+- `tools/fullcap.mjs` — full-page review captures via headless Chrome: `node tools/fullcap.mjs <url> <out.png> [w] [h]`
 - `DESIGN.md` + `.impeccable/design.json` — the shared system and each direction's tokens/rules (One Buy Colour, One Field, Real Material); read before building out the chosen direction
 - `source/generated/` — original Higgsfield outputs for the Terciopelo velvet (prompts in the `.json` sidecars next to the WebPs)
 - `shared/brand/rose.webp`, `rose-small.webp` — roses lifted from the client logo (black backing keyed out); `logo-lockup.webp` includes the logo's own tagline (light grounds only)

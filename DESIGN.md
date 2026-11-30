@@ -266,7 +266,7 @@ Per-direction composition:
 - **Rosa y Oro:** centred hero with the full logo lockup, then a surface-coloured featured case, a "shop by feeling" list of large category names with sticker art, a story collage, the wine pack field, and an Instagram close.
 - **Terciopelo:** hero split 1.25fr / 0.85fr (logo and copy left, one sticker on a velvet cushion right), the collection on surface, a centred vow statement, collections as a quiet two-column list, the cream pack field.
 - **Flash Sheet:** the hero is one bordered sheet split into intro and a four-column flash grid whose cells share rows through subgrid; then a bordered glossary list (art, name, "= meaning", price, add), the story, the black pack.
-- **Flor Fuerte:** a full-viewport rose hero (min-height 100svh minus header) with the logo's rose turning behind one featured sticker, a one-large-plus-three favourites grid, the black vow band, collections as rotated stickers on rose, story with a rounded pack card.
+- **Flor Fuerte:** a full-viewport rose hero (min-height 100svh minus header) with the logo's rose, held still, behind one featured sticker, a one-large-plus-three favourites grid, the black vow band, collections as rotated stickers on rose, story with a rounded pack card.
 
 ## Elevation & Depth
 
@@ -330,7 +330,7 @@ Rendered by `store.js` as English, the gold diamond (a 0.55em square rotated 45d
 - **Do** show the motto in both languages, joined by the gold diamond.
 - **Do** add every new sticker, pack or category as an entry in `shared/data/catalog.js`; set `image` when real art arrives and the stand-in art disappears.
 - **Do** keep "sample" labelling on prices and sticker art (footer note and cart note) until the client supplies real values.
-- **Do** honour `prefers-reduced-motion`: the shared rule cuts every animation and transition, and the Terciopelo sway and Flor rose rotation stop.
+- **Do** honour `prefers-reduced-motion`: the shared rule cuts every animation and transition, and the Terciopelo sway stops. (The Flor rose is static by client request.)
 
 ### Don't:
 - **Don't** recolour, redraw, crop the lettering of, or apply filters to the client logo.

@@ -56,8 +56,7 @@ h1, h2, h3, .cart__title { font-family: var(--font-display); font-weight: 400; l
 .hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .hero__actions .btn { min-height: 56px; padding: 0 32px; }
 .bloom-stage { position: relative; aspect-ratio: 1; width: min(640px, 100%); justify-self: center; display: grid; place-items: center; }
-.bloom { position: absolute; inset: -14%; width: 128%; height: 128%; animation: turn 90s linear infinite; }
-@keyframes turn { to { transform: rotate(360deg); } }
+.bloom { position: absolute; inset: -14%; width: 128%; height: 128%; }
 .bloom-pick { position: relative; z-index: 1; display: grid; justify-items: center; gap: 12px; text-align: center; }
 .bloom-pick__art { width: clamp(180px, 20vw, 280px); display: block; transition: transform 0.5s var(--ease-spring); }
 .bloom-pick__art:hover { transform: rotate(-5deg) scale(1.04); }
@@ -152,3 +151,124 @@ h1, h2, h3, .cart__title { font-family: var(--font-display); font-weight: 400; l
 @media (max-width: 560px) { .bloom-pick__art { width: 130px; } .bloom-pick__tag { font-size: 14px; } }
 /* rose shown at its native resolution (430px source), no upscale */
 .bloom-stage { width: min(440px, 100%); }
+
+/* ---------- critique fixes (2026-11-30): rose world through the buying path ---------- */
+:root {
+  --band-bg: var(--rose);
+  --band-ink: var(--ground);
+  --added-bg: var(--olive);
+  --added-ink: var(--ink);
+  --save-ink: var(--rose);
+}
+
+/* shop: the rose band carries the brand into the catalogue */
+.shop__band { padding-bottom: clamp(32px, 4vw, 56px); }
+.shop__band .shop__lede { color: #ffe3dc; }
+.shop__band :focus-visible { outline-color: var(--gold); }
+.chip { background: var(--surface); }
+.chip:hover { background: var(--surface-2); }
+.chip[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+.p-card__cat { display: none; }
+.p-card__meta { justify-content: flex-start; }
+
+/* product page: the sticker sits on a rose field, like the homepage hero */
+.pdp__media { background: var(--rose); --sticker-edge: rgba(0, 0, 0, 0.3); }
+.pdp__price { font-family: var(--font-display); font-weight: 400; }
+
+/* cart: the buy moment ends on rose, with gold as the buy colour on rose */
+dialog.cart .cart__foot { background: var(--rose); color: var(--ground); --ink-soft: #ffe3dc; --focus: var(--gold); --hover-tint: rgba(255, 243, 230, 0.12); }
+dialog.cart .cart__foot .btn--primary { background: var(--gold); color: var(--ink); }
+dialog.cart .cart__foot .btn--primary:hover { background: #ffc634; }
+dialog.cart .cart__foot .btn--quiet { color: var(--ground); }
+dialog.cart .cart__pending { background: var(--rose-deep); color: var(--ground); }
+
+/* homepage hero: one rose leads; the logo steps back a little */
+.hero__logo { width: min(440px, 100%); }
+.link-light { display: inline-flex; align-items: center; min-height: 44px; }
+.bloom-pick__tag { padding: 6px 6px 6px 18px; }
+.bloom-pick__tag .btn { min-height: 48px; padding: 0 22px; font-size: 16px; }
+
+/* collection: four singles in a steady row (the pack has its own card below) */
+.favs .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; }
+.favs .p-card:first-child { grid-row: auto; grid-column: auto; }
+.favs .p-card:first-child .p-card__media { flex: none; padding: 14%; background: var(--surface); }
+.favs .p-card:first-child .p-card__name { font-size: 24px; }
+.packcard__save { margin-top: 4px; font-weight: 600; color: var(--rose); }
+
+/* collections: stickers first, name, then "2 designs" in words */
+.petals__list { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 880px; }
+.petals__list .cat__link { grid-template-rows: auto auto auto; }
+.petals__list .cat__count { color: #ffe3dc; font-weight: 600; }
+
+@media (max-width: 1000px) {
+  .favs .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .favs .p-card:first-child { grid-column: auto; }
+}
+/* phone: a sticker and its Add button in the first screen */
+@media (max-width: 560px) {
+  .hero { padding-top: 12px; padding-bottom: 40px; }
+  .hero__grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .hero__copy { display: contents; }
+  .hero__logo { order: 1; width: 70%; margin: 0 auto; }
+  .hero__title { order: 2; margin: 12px auto 0; font-size: 34px; text-align: center; max-width: 12ch; }
+  .bloom-stage { order: 3; width: min(310px, 86vw); margin: 0 auto; }
+  .bloom-pick { right: -4%; bottom: 0; }
+  .bloom-pick__art { width: 132px; }
+  .hero__sub { order: 4; margin-top: 8px; text-align: center; font-size: 16px; }
+  .hero__actions { order: 5; justify-content: center; margin-top: 16px; }
+  .petals__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.pdp__save { font-family: var(--font-text); }
+
+/* ---------- critique round 2 (2026-11-30): petal shop, pack band, rose behind the product ---------- */
+/* shop + related: stickers sit tilted on cream like the homepage collections; no tiles */
+.grid--shop .p-card__media, .grid--related .p-card__media,
+.grid--shop .p-card:hover .p-card__media, .grid--related .p-card:hover .p-card__media { background: transparent; border-radius: 0; padding: 4% 8%; }
+.grid--shop .p-card:nth-child(odd) .sticker, .grid--related .p-card:nth-child(odd) .sticker { rotate: -4deg; }
+.grid--shop .p-card:nth-child(even) .sticker, .grid--related .p-card:nth-child(even) .sticker { rotate: 4deg; }
+.grid--shop { row-gap: clamp(28px, 4vw, 56px); }
+
+/* the pack gets its own rose band below the singles */
+.grid--shop .p-card[data-cat="packs"] {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-areas: "media info" "media seg" "media add"; column-gap: clamp(24px, 4vw, 64px); row-gap: 12px;
+  align-content: center; padding: clamp(20px, 3vw, 40px); border-radius: var(--card-radius);
+  background: var(--rose); color: var(--ground); --ink-soft: #ffe3dc; --sticker-edge: rgba(0, 0, 0, 0.3); --focus: var(--gold);
+}
+.grid--shop .p-card[data-cat="packs"] .p-card__media { grid-area: media; padding: 0; }
+.grid--shop .p-card[data-cat="packs"] .sticker { rotate: 0deg; }
+.grid--shop .p-card[data-cat="packs"] .p-card__info { grid-area: info; align-self: end; }
+.grid--shop .p-card[data-cat="packs"] .p-card__name { font-size: clamp(30px, 3vw, 44px); }
+.grid--shop .p-card[data-cat="packs"] .p-card__price { font-size: 20px; }
+.grid--shop .p-card[data-cat="packs"] .p-card__seg { grid-area: seg; background: rgba(255, 243, 230, 0.16); }
+.grid--shop .p-card[data-cat="packs"] .seg__opt { color: var(--ground); }
+.grid--shop .p-card[data-cat="packs"] .seg__opt[aria-pressed="true"] { background: var(--ground); color: var(--ink); border-color: var(--ground); }
+.grid--shop .p-card[data-cat="packs"] .p-card__add { grid-area: add; align-self: start; background: var(--gold); color: var(--ink); }
+.grid--shop .p-card[data-cat="packs"] .p-card__add:hover { background: #ffc634; }
+
+/* product page: the logo's rose turns softly behind the sticker */
+.pdp { align-items: start; }
+.pdp__media { position: relative; overflow: hidden; display: grid; place-items: center; }
+.pdp__media::before { content: ""; position: absolute; inset: 6%; background: url("../shared/brand/rose.webp") center / contain no-repeat; opacity: 0.28; }
+.pdp__media .sticker { position: relative; z-index: 1; }
+.pdp__mini { width: 72px; }
+
+/* homepage polish */
+.petals__list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+.petals__list .cat__art { width: min(240px, 70%); }
+.vow__grid { grid-template-columns: auto minmax(0, 460px); justify-content: center; align-items: end; gap: clamp(40px, 7vw, 120px); }
+.bloom-pick__tag .btn { min-width: 104px; }
+.bloom-pick__tag > span { line-height: 1.25; }
+@media (hover: none) { .p-card:hover .p-card__media { border-radius: var(--card-radius); background: var(--surface); } }
+
+@media (max-width: 1000px) { .vow__grid { grid-template-columns: 1fr; justify-content: stretch; } }
+@media (max-width: 700px) {
+  .grid--shop .p-card[data-cat="packs"] { grid-template-columns: 1fr; grid-template-areas: "media" "info" "seg" "add"; }
+  .grid--shop .p-card[data-cat="packs"] .p-card__media { max-width: 280px; justify-self: center; }
+}
+@media (max-width: 560px) {
+  .hero__title { font-size: 32px; max-width: 14ch; }
+  .petals__list .cat__art { width: min(160px, 80%); }
+}
+.grid--shop .p-card[data-cat="packs"] .p-card__seg, .grid--shop .p-card[data-cat="packs"] .p-card__add { justify-self: start; width: auto; }
+.grid--shop .p-card[data-cat="packs"] .p-card__add { min-width: 200px; }

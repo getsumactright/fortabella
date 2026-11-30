@@ -53,10 +53,10 @@
       "cart.remove": "Remove",
       "cart.dec": "One less {name}",
       "cart.inc": "One more {name}",
-      "cart.pending": "Checkout connects when the shop launches. Your cart is saved on this device.",
+      "cart.pending": "Almost there. Checkout opens when the shop launches, and your cart stays saved for you.",
       "cart.open": "Open cart, {n} items",
       "shop.title": "All stickers",
-      "shop.lede": "Pick a feeling, find your sticker. Every design is made for women who train.",
+      "shop.lede": "Every design speaks English, Spanish, or both. Pick a collection or browse them all.",
       "shop.filter": "Filter by collection",
       "shop.all": "All",
       "shop.count.one": "1 sticker",
@@ -64,6 +64,23 @@
       "shop.empty": "Nothing here yet. New designs are on the way.",
       "shop.showAll": "Show all stickers",
       "product.means": "Means",
+      "product.translation": "Translation",
+      "card.bilingual": "One design, both languages",
+      "count.design.one": "1 design",
+      "count.design.many": "{n} designs",
+      "count.pack.one": "1 pack",
+      "count.pack.many": "{n} packs",
+      "product.save": "Save {amount} vs. buying separately",
+      "cat.count.one": "1 design",
+      "cat.count.many": "{n} designs",
+      "lang.short": "ES",
+      "cart.removed": "{name} removed.",
+      "cart.undo": "Undo",
+      "cart.emptyPack": "Or start with the Starter Pack, {price}",
+      "cart.upsell": "All four designs are {price} in the Starter Pack.",
+      "cart.upsellLink": "See the pack",
+      "cart.each": "({price} each)",
+      "cart.keep": "Keep shopping",
       "product.version": "Choose your version",
       "ver.en": "English version",
       "ver.es": "Spanish version",
@@ -79,7 +96,7 @@
       "product.crumbs": "Breadcrumb",
       "foot.nav": "Footer",
       "foot.owned": "Latina-owned, bilingual, made for women who train.",
-      "foot.demo": "Demo design. Prices are samples.",
+      "foot.demo": "Demo design. Prices and shipping details are samples.",
       "foot.follow": "Follow @fortabellastickers",
       "motto.en": "Strength is beauty",
       "motto.es": "La fortaleza es belleza"
@@ -93,7 +110,7 @@
       "nav.main": "Principal",
       "lang.switch": "English",
       "lang.aria": "View the site in English",
-      "add": "Agregar",
+      "add": "Agregar al carrito",
       "added": "Listo",
       "add.aria": "Agregar {name} al carrito",
       "announce.added": "{name} se agregó a tu carrito",
@@ -107,10 +124,10 @@
       "cart.remove": "Quitar",
       "cart.dec": "Uno menos de {name}",
       "cart.inc": "Uno más de {name}",
-      "cart.pending": "El pago se conecta cuando abra la tienda. Tu carrito queda guardado en este dispositivo.",
+      "cart.pending": "Ya casi. El pago se abre cuando lance la tienda, y tu carrito queda guardado.",
       "cart.open": "Abrir carrito, {n} artículos",
       "shop.title": "Todos los stickers",
-      "shop.lede": "Elige un sentimiento, encuentra tu sticker. Cada diseño está hecho para mujeres que entrenan.",
+      "shop.lede": "Cada diseño habla español, inglés o los dos. Elige una colección o míralos todos.",
       "shop.filter": "Filtrar por colección",
       "shop.all": "Todos",
       "shop.count.one": "1 sticker",
@@ -118,6 +135,23 @@
       "shop.empty": "Todavía no hay nada aquí. Vienen diseños nuevos.",
       "shop.showAll": "Ver todos los stickers",
       "product.means": "Significa",
+      "product.translation": "Traducción",
+      "card.bilingual": "Un diseño, dos idiomas",
+      "count.design.one": "1 diseño",
+      "count.design.many": "{n} diseños",
+      "count.pack.one": "1 paquete",
+      "count.pack.many": "{n} paquetes",
+      "product.save": "Ahorras {amount} vs. por separado",
+      "cat.count.one": "1 diseño",
+      "cat.count.many": "{n} diseños",
+      "lang.short": "EN",
+      "cart.removed": "Quitaste {name}.",
+      "cart.undo": "Deshacer",
+      "cart.emptyPack": "O empieza con el Paquete Inicial, {price}",
+      "cart.upsell": "Los cuatro diseños cuestan {price} en el Paquete Inicial.",
+      "cart.upsellLink": "Ver el paquete",
+      "cart.each": "({price} c/u)",
+      "cart.keep": "Seguir comprando",
       "product.version": "Elige tu versión",
       "ver.en": "Versión en inglés",
       "ver.es": "Versión en español",
@@ -133,7 +167,7 @@
       "product.crumbs": "Ruta",
       "foot.nav": "Pie de página",
       "foot.owned": "De una Latina, bilingüe, hecho para mujeres que entrenan.",
-      "foot.demo": "Diseño de muestra. Los precios son ejemplos.",
+      "foot.demo": "Diseño de muestra. Los precios y los detalles de envío son ejemplos.",
       "foot.follow": "Síguenos @fortabellastickers",
       "motto.en": "Strength is beauty",
       "motto.es": "La fortaleza es belleza"
@@ -234,14 +268,14 @@
     return "";
   }
 
-  function stickerInner(p) {
+  function stickerInner(p, v) {
     var a = p.art || {};
     if (a.shape === "pack") {
       var kids = (p.includes || []).map(byId).filter(Boolean);
       var pos = [[-6, 10, -9, 132], [96, 4, 8, 124], [44, 96, -2, 136]];
       if (kids.length > 3) pos = [[-4, 0, -8, 124], [112, -2, 7, 124], [-6, 112, 5, 124], [114, 112, -6, 124]];
       return kids.slice(0, 4).map(function (k, i) {
-        var q = pos[i], src = imgOf(k);
+        var q = pos[i], src = imgOf(k, v);
         var inner = src
           ? '<image href="' + esc(src) + '" x="' + q[0] + '" y="' + q[1] + '" width="' + q[3] + '" height="' + q[3] + '" preserveAspectRatio="xMidYMid meet"/>'
           : '<svg x="' + q[0] + '" y="' + q[1] + '" width="' + q[3] + '" height="' + q[3] + '" viewBox="0 0 240 240">' + stickerInner(k) + "</svg>";
@@ -274,8 +308,38 @@
   }
   function art(p, cls, v) {
     var src = imgOf(p, v);
-    if (src) return '<img class="sticker ' + (cls || "") + '" src="' + esc(src) + '" alt="' + esc(nameOf(p, v || defVer(p))) + ' sticker" loading="lazy" decoding="async">';
-    return '<svg class="sticker ' + (cls || "") + '" viewBox="0 0 240 240" role="img" aria-label="' + esc(L(p.name)) + '">' + stickerInner(p) + "</svg>";
+    var eager = cls && cls.indexOf("sticker--hero") > -1;
+    if (src) return '<img class="sticker ' + (cls || "") + '" src="' + esc(src) + '" alt="' + esc(nameOf(p, v || defVer(p))) + ' sticker" loading="' + (eager ? "eager" : "lazy") + '" decoding="async">';
+    return '<svg class="sticker ' + (cls || "") + '" viewBox="0 0 240 240" role="img" aria-label="' + esc(nameOf(p, v || defVer(p))) + '">' + stickerInner(p, v || defVer(p)) + "</svg>";
+  }
+  function isPack(p) { return !!(p.includes && p.includes.length); }
+  // a pack keeps one title in every language choice; designs show the chosen version's own phrase
+  function titleOf(p, v) { return isPack(p) ? L(p.name) : nameOf(p, v); }
+  function trustHTML(cls) {
+    var items = CAT.trust || [];
+    return items.length ? '<ul class="' + cls + '">' + items.map(function (x) { return "<li>" + ICON.check + "<span>" + esc(L(x)) + "</span></li>"; }).join("") + "</ul>" : "";
+  }
+  // "4 designs + 1 pack" instead of counting a pack as one sticker
+  function countLabel(list) {
+    var d = list.filter(function (p) { return !isPack(p); }).length, k = list.length - d, parts = [];
+    if (d) parts.push(d === 1 ? t("count.design.one") : t("count.design.many", { n: d }));
+    if (k) parts.push(k === 1 ? t("count.pack.one") : t("count.pack.many", { n: k }));
+    return parts.join(" + ");
+  }
+  // how much a pack saves against buying its stickers one by one
+  function packSaving(p) {
+    if (!isPack(p)) return 0;
+    var sum = p.includes.map(byId).filter(Boolean).reduce(function (n, k) { return n + k.price; }, 0);
+    return Math.max(0, sum - p.price);
+  }
+  // segmented EN | ES control: cards (compact) and product page (labelled)
+  function segHTML(p, current, attr, long) {
+    return p.versions.map(function (x) {
+      var on = x.id === current;
+      return '<button type="button" class="seg__opt" ' + attr + '="' + x.id + '" aria-pressed="' + on + '"' +
+        (long ? "" : ' aria-label="' + t("ver." + x.id) + '"') + ">" + (long ? ICON.check : "") +
+        "<span>" + (long ? t("verbtn." + x.id) : x.id.toUpperCase()) + "</span></button>";
+    }).join("");
   }
 
   /* ---------- cart ---------- */
@@ -293,14 +357,27 @@
     v = p.versions ? (v || defVer(p)) : "";
     var it = lineByKey(id + "|" + v);
     if (it) it.qty = Math.min(99, it.qty + qty); else cart.push({ id: id, v: v, qty: qty });
+    lastRemoved = null;
     saveCart();
     announce(t("announce.added", { name: nameOf(p, v) }));
     document.querySelectorAll("[data-cart-count]").forEach(function (el) {
       el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
     });
   }
+  var lastRemoved = null, checkoutTried = false;
   function setQty(k, qty) {
+    var idx = -1;
+    cart.forEach(function (x, i) { if (keyOf(x) === k) idx = i; });
+    if (idx > -1 && qty <= 0) lastRemoved = { item: cart[idx], at: idx };
+    else lastRemoved = null;
     cart = cart.map(function (x) { if (keyOf(x) === k) x.qty = Math.max(0, Math.min(99, qty)); return x; }).filter(function (x) { return x.qty > 0; });
+    saveCart();
+  }
+  function undoRemove() {
+    if (!lastRemoved) return;
+    var it = lastRemoved.item; it.qty = Math.max(1, it.qty || 1);
+    cart.splice(Math.min(lastRemoved.at, cart.length), 0, it);
+    lastRemoved = null;
     saveCart();
   }
 
@@ -319,7 +396,7 @@
       '<li><a href="shop.html"' + (PAGE === "shop" || PAGE === "product" ? ' aria-current="page"' : "") + ">" + t("nav.shop") + "</a></li>" +
       '<li><a href="index.html#story">' + t("nav.story") + "</a></li></ul></nav>" +
       '<div class="site-head__actions">' +
-      '<button class="lang-btn" type="button" data-lang-toggle aria-label="' + t("lang.aria") + '" lang="' + (lang === "en" ? "es" : "en") + '">' + ICON.globe + "<span>" + t("lang.switch") + "</span></button>" +
+      '<button class="lang-btn" type="button" data-lang-toggle aria-label="' + t("lang.aria") + '" lang="' + (lang === "en" ? "es" : "en") + '">' + ICON.globe + '<span class="lang-btn__long">' + t("lang.switch") + '</span><span class="lang-btn__short" aria-hidden="true">' + t("lang.short") + "</span></button>" +
       '<button class="cart-btn" type="button" data-cart-open aria-label="' + t("cart.open", { n: cartCount() }) + '">' + ICON.bag + '<span class="cart-btn__label">' + t("nav.cart") + '</span><span class="cart-btn__count" data-cart-count>' + cartCount() + "</span></button>" +
       "</div></div></header>";
   }
@@ -365,29 +442,43 @@
   function renderCart() {
     var el = document.querySelector("[data-cart-body]");
     if (!el) return;
+    var undo = lastRemoved
+      ? '<p class="cart__undo" role="status">' + esc(t("cart.removed", { name: nameOf(byId(lastRemoved.item.id), lastRemoved.item.v) })) +
+        ' <button class="text-btn" type="button" data-undo>' + t("cart.undo") + "</button></p>"
+      : "";
+    var pack = CAT.products.filter(isPack)[0];
     if (!cart.length) {
-      el.innerHTML = '<div class="cart__empty"><p>' + t("cart.empty") + '</p><a class="btn btn--primary" href="shop.html">' + t("cart.emptyCta") + "</a></div>";
+      el.innerHTML = undo + '<div class="cart__empty"><p>' + t("cart.empty") + '</p><a class="btn btn--primary" href="shop.html">' + t("cart.emptyCta") + "</a>" +
+        (pack ? '<a class="text-btn" href="product.html?id=' + pack.id + '">' + t("cart.emptyPack", { price: money(pack.price) }) + "</a>" : "") + "</div>";
       return;
     }
+    // suggest the pack once she holds two or more different single designs and no pack
+    var singles = cart.filter(function (it) { return !isPack(byId(it.id)); }).map(function (it) { return it.id; });
+    var distinct = singles.filter(function (id, i) { return singles.indexOf(id) === i; }).length;
+    var hasPack = cart.some(function (it) { return isPack(byId(it.id)); });
+    var upsell = pack && !hasPack && distinct >= 2
+      ? '<p class="cart__upsell">' + esc(t("cart.upsell", { price: money(pack.price) })) + ' <a href="product.html?id=' + pack.id + '">' + t("cart.upsellLink") + "</a></p>"
+      : "";
     var rows = cart.map(function (it) {
       var p = byId(it.id), n = esc(nameOf(p, it.v)), k = esc(keyOf(it));
       var href = "product.html?id=" + p.id + (it.v ? "&amp;v=" + it.v : "");
       return '<li class="cart-line">' +
         '<a class="cart-line__art" href="' + href + '" tabindex="-1" aria-hidden="true">' + art(p, "", it.v) + "</a>" +
         '<div class="cart-line__info"><a class="cart-line__name" href="' + href + '">' + n + "</a>" +
-        (it.v ? '<span class="cart-line__ver">' + t("ver." + it.v) + "</span>" : "") +
-        '<span class="cart-line__price">' + money(p.price * it.qty) + "</span>" +
+        (it.v && !isPack(p) ? '<span class="cart-line__ver">' + t("ver." + it.v) + "</span>" : "") +
+        '<span class="cart-line__price">' + money(p.price * it.qty) + (it.qty > 1 ? ' <span class="cart-line__each">' + t("cart.each", { price: money(p.price) }) + "</span>" : "") + "</span>" +
         '<div class="cart-line__row"><div class="qty" role="group" aria-label="' + t("product.qty") + '">' +
         '<button type="button" data-line-dec="' + k + '" aria-label="' + t("cart.dec", { name: n }) + '">' + ICON.minus + "</button>" +
         "<output>" + it.qty + "</output>" +
         '<button type="button" data-line-inc="' + k + '" aria-label="' + t("cart.inc", { name: n }) + '">' + ICON.plus + "</button></div>" +
         '<button class="text-btn" type="button" data-line-remove="' + k + '">' + t("cart.remove") + "</button></div></div></li>";
     }).join("");
-    el.innerHTML = '<ul class="cart__lines">' + rows + "</ul>" +
+    el.innerHTML = undo + '<ul class="cart__lines">' + rows + "</ul>" + upsell +
       '<div class="cart__foot"><p class="cart__total"><span>' + t("cart.subtotal") + "</span><strong>" + money(cartTotal()) + "</strong></p>" +
-      '<p class="cart__note">' + t("cart.note") + "</p>" +
+      '<p class="cart__note">' + (CAT.trust && CAT.trust[0] ? esc(L(CAT.trust[0])) + " · " : "") + t("cart.note") + "</p>" +
+      '<p class="cart__pending" data-checkout-msg role="status"' + (checkoutTried ? "" : " hidden") + ">" + t("cart.pending") + "</p>" +
       '<button class="btn btn--primary btn--block" type="button" data-checkout>' + t("cart.checkout") + " " + ICON.arrow + "</button>" +
-      '<p class="cart__pending" data-checkout-msg hidden>' + t("cart.pending") + "</p></div>";
+      '<button class="btn btn--quiet btn--block" type="button" data-cart-close>' + t("cart.keep") + "</button></div>";
   }
   function openCart() {
     var d = document.querySelector("dialog.cart");
@@ -404,24 +495,31 @@
 
   /* ---------- product grids ---------- */
   // v: render one specific version as its own card (split grids); otherwise the product in the visitor's language
-  function cardHTML(p, h, v) {
+  // toggle: show an EN | ES control on bilingual cards so the shopper picks the version she adds
+  function cardHTML(p, h, v, toggle) {
     h = h || "h3";
     var ver = v || defVer(p);
-    var href = "product.html?id=" + encodeURIComponent(p.id) + (v ? "&amp;v=" + v : ""), n = esc(nameOf(p, v || ver));
+    var href = "product.html?id=" + encodeURIComponent(p.id) + (ver ? "&amp;v=" + ver : ""), n = esc(titleOf(p, ver));
     var cat = catById(p.category);
-    return '<li class="p-card" data-id="' + p.id + '" data-cat="' + p.category + '">' +
+    var save = packSaving(p);
+    var sub = isPack(p) && save ? t("product.save", { amount: money(save) }) : (p.versions ? meaningOf(p, ver) : L(p.meaning));
+    // cards in a toggled grid all carry the same control row, so prices and buttons line up
+    var seg = !toggle ? ""
+      : p.versions ? '<div class="seg p-card__seg" role="group" aria-label="' + t("product.version") + '">' + segHTML(p, ver, "data-card-ver", false) + "</div>"
+      : '<p class="p-card__tag">' + t("card.bilingual") + "</p>";
+    return '<li class="p-card" data-id="' + p.id + '" data-cat="' + p.category + '" data-h="' + h + '"' + (toggle ? " data-toggle" : "") + ">" +
       '<a class="p-card__media" href="' + href + '" tabindex="-1" aria-hidden="true">' + art(p, "", ver) + "</a>" +
       '<div class="p-card__info">' +
       "<" + h + ' class="p-card__name"><a href="' + href + '">' + n + "</a></" + h + ">" +
-      '<p class="p-card__meaning">' + esc(v ? meaningOf(p, v) : L(p.meaning)) + "</p>" +
+      '<p class="p-card__meaning">' + esc(sub) + "</p>" +
       '<p class="p-card__meta"><span class="p-card__price">' + money(p.price) + '</span><span class="p-card__cat">' + esc(cat ? L(cat.name) : "") + "</span></p>" +
-      "</div>" +
+      "</div>" + seg +
       '<button class="btn p-card__add" type="button" data-add="' + p.id + '"' + (ver ? ' data-ver="' + ver + '"' : "") + ' aria-label="' + t("add.aria", { name: n }) + '">' + ICON.plus + '<span>' + t("add") + "</span></button></li>";
   }
   function cardsHTML(list, h, split) {
     return list.map(function (p) {
-      if (split && p.versions) return p.versions.map(function (x) { return cardHTML(p, h, x.id); }).join("");
-      return cardHTML(p, h);
+      if (split && p.versions && p.split !== false) return p.versions.map(function (x) { return cardHTML(p, h, x.id); }).join("");
+      return cardHTML(p, h, "", !split);
     }).join("");
   }
   function pick(filter, limit, exclude) {
@@ -456,13 +554,20 @@
     document.querySelectorAll("[data-price]").forEach(function (el) {
       var p = byId(el.getAttribute("data-price")); if (p) el.textContent = money(p.price);
     });
+    document.querySelectorAll("[data-saving]").forEach(function (el) {
+      var p = byId(el.getAttribute("data-saving")), s = p ? packSaving(p) : 0;
+      el.textContent = s ? t("product.save", { amount: money(s) }) : ""; el.hidden = !s;
+    });
+    // data-exclude="packs" leaves categories out of a collection list
     document.querySelectorAll("[data-categories]").forEach(function (ul) {
+      var skip = (ul.getAttribute("data-exclude") || "").split(",");
       ul.innerHTML = CAT.categories.map(function (c) {
         var items = pick(c.id), first = items[0];
-        if (!items.length) return "";
+        if (!items.length || skip.indexOf(c.id) > -1) return "";
         return '<li class="cat"><a class="cat__link" href="shop.html?cat=' + c.id + '">' +
-          '<span class="cat__name">' + esc(L(c.name)) + '</span><span class="cat__count">' + items.length + "</span>" +
-          (first ? '<span class="cat__art" aria-hidden="true">' + art(first) + "</span>" : "") + "</a></li>";
+          (first ? '<span class="cat__art" aria-hidden="true">' + art(first) + "</span>" : "") +
+          '<span class="cat__name">' + esc(L(c.name)) + '</span><span class="cat__count">' +
+          (items.length === 1 ? t("cat.count.one") : t("cat.count.many", { n: items.length })) + "</span></a></li>";
       }).join("");
     });
   }
@@ -477,20 +582,22 @@
     var cats = [{ id: "all", name: { en: STRINGS.en["shop.all"], es: STRINGS.es["shop.all"] } }].concat(CAT.categories.filter(function (c) { return pick(c.id).length; }));
     var list = pick(shopCat);
     var current = catById(shopCat);
+    var title = current ? L(current.name) : t("shop.title");
+    document.title = title + " · Fortabella";
     main.innerHTML =
-      '<section class="shop" aria-labelledby="shop-title"><div class="shop__head">' +
-      '<h1 id="shop-title" class="shop__title">' + (current ? esc(L(current.name)) : t("shop.title")) + "</h1>" +
-      '<p class="shop__lede">' + t("shop.lede") + "</p></div>" +
+      '<section class="shop" aria-labelledby="shop-title"><div class="shop__band"><div class="shop__head">' +
+      '<h1 id="shop-title" class="shop__title">' + esc(title) + "</h1>" +
+      '<p class="shop__lede">' + t("shop.lede") + "</p></div></div><div class=\"shop__body\">" +
       '<div class="shop__bar"><div class="filters" role="group" aria-label="' + t("shop.filter") + '">' +
       cats.map(function (c) {
         return '<button type="button" class="chip" data-cat-btn="' + c.id + '" aria-pressed="' + (c.id === shopCat) + '">' + esc(L(c.name)) +
           ' <span class="chip__n">' + pick(c.id).length + "</span></button>";
       }).join("") + "</div>" +
-      '<p class="shop__count" aria-live="polite">' + (list.length === 1 ? t("shop.count.one") : t("shop.count.many", { n: list.length })) + "</p></div>" +
+      '<p class="shop__count" aria-live="polite">' + countLabel(list) + "</p></div>" +
       (list.length
         ? '<ul class="grid grid--shop">' + cardsHTML(list, "h2", false) + "</ul>"
         : '<div class="shop__empty"><p>' + t("shop.empty") + '</p><button type="button" class="btn" data-cat-btn="all">' + t("shop.showAll") + "</button></div>") +
-      "</section>";
+      "</div></section>";
   }
 
   /* ---------- product page ---------- */
@@ -506,38 +613,63 @@
     var hasVer = function (id) { return p.versions.some(function (x) { return x.id === id; }); };
     if (p.versions && !hasVer(pdpVer)) pdpVer = hasVer(qs("v")) ? qs("v") : defVer(p);
     var vid = p.versions ? pdpVer : "";
-    document.title = nameOf(p, vid) + " · Fortabella";
-    var cat = catById(p.category), n = esc(nameOf(p, vid));
+    document.title = titleOf(p, vid) + " · Fortabella";
+    var cat = catById(p.category), n = esc(titleOf(p, vid));
+    var save = packSaving(p);
+    // the bilingual decision sits directly under the price, before anything else asks for attention
     var verPicker = p.versions
-      ? '<div class="versions"><p class="versions__label" id="ver-label">' + t("product.version") + '</p><div class="filters versions__opts" role="group" aria-labelledby="ver-label">' +
-        p.versions.map(function (x) { return '<button type="button" class="chip" data-ver-btn="' + x.id + '" aria-pressed="' + (x.id === vid) + '">' + t("verbtn." + x.id) + "</button>"; }).join("") + "</div></div>"
+      ? '<div class="versions"><p class="versions__label" id="ver-label">' + t("product.version") + '</p><div class="seg seg--lg" role="group" aria-labelledby="ver-label">' +
+        segHTML(p, vid, "data-ver-btn", true) + "</div></div>"
       : "";
     var specs = p.specs || {};
     var includes = (p.includes || []).map(byId).filter(Boolean);
+    var related = isPack(p) ? [] : pick("all", 0, [p.id]).slice(0, 4);
     main.innerHTML =
       '<nav class="crumbs" aria-label="' + t("product.crumbs") + '"><ol>' +
       '<li><a href="shop.html">' + t("nav.shop") + "</a></li>" +
       (cat ? '<li><a href="shop.html?cat=' + cat.id + '">' + esc(L(cat.name)) + "</a></li>" : "") +
-      '<li><span aria-current="page">' + n + "</span></li></ol></nav>" +
-      '<article class="pdp"><div class="pdp__media">' + art(p, "sticker--hero", vid) + "</div>" +
-      '<div class="pdp__info"><h1 class="pdp__name">' + n + "</h1>" +
-      '<p class="pdp__meaning"><span>' + t("product.means") + "</span> " + esc(meaningOf(p, vid)) + "</p>" +
-      '<p class="pdp__price">' + money(p.price) + "</p>" +
-      '<p class="pdp__desc">' + esc(L(p.description)) + "</p>" +
-      (includes.length ? '<div class="pdp__includes"><h2 class="pdp__sub">' + t("product.includes") + '</h2><ul>' +
-        includes.map(function (k) { return '<li><a href="product.html?id=' + k.id + '"><span class="pdp__mini" aria-hidden="true">' + art(k) + "</span>" + esc(L(k.name)) + "</a></li>"; }).join("") + "</ul></div>" : "") +
-      '<dl class="pdp__specs">' +
-      (specs.size ? "<div><dt>" + t("product.size") + "</dt><dd>" + esc(L(specs.size)) + "</dd></div>" : "") +
-      (specs.finish ? "<div><dt>" + t("product.finish") + "</dt><dd>" + esc(L(specs.finish)) + "</dd></div>" : "") + "</dl>" +
-      verPicker +
+      '<li><span aria-current="page" data-pdp-crumb>' + n + "</span></li></ol></nav>" +
+      '<article class="pdp"><div class="pdp__media" data-pdp-media>' + art(p, "sticker--hero", vid) + "</div>" +
+      '<div class="pdp__info"><h1 class="pdp__name" data-pdp-name>' + n + "</h1>" +
+      (isPack(p) ? "" : '<p class="pdp__meaning"><span>' + t("product.translation") + '</span> <span data-pdp-meaning>' + esc(meaningOf(p, vid)) + "</span></p>") +
+      '<p class="pdp__price">' + money(p.price) + (save ? ' <span class="pdp__save">' + t("product.save", { amount: money(save) }) + "</span>" : "") + "</p>" +
+      '<div class="pdp__buyzone">' + verPicker +
       '<div class="pdp__buy"><div class="qty qty--lg" role="group" aria-label="' + t("product.qty") + '">' +
       '<button type="button" data-pdp-dec aria-label="' + t("cart.dec", { name: n }) + '">' + ICON.minus + "</button>" +
       "<output data-pdp-qty>" + pdpQty + "</output>" +
       '<button type="button" data-pdp-inc aria-label="' + t("cart.inc", { name: n }) + '">' + ICON.plus + "</button></div>" +
-      '<button class="btn btn--primary pdp__add" type="button" data-add="' + p.id + '"' + (vid ? ' data-ver="' + vid + '"' : "") + ' data-add-qty aria-label="' + t("add.aria", { name: n }) + '">' + ICON.bag + "<span>" + t("add") + " · " + money(p.price) + "</span></button></div>" +
+      '<button class="btn btn--primary pdp__add" type="button" data-add="' + p.id + '"' + (vid ? ' data-ver="' + vid + '"' : "") + ' data-add-qty data-price-each="' + p.price + '" aria-label="' + t("add.aria", { name: n }) + '">' + ICON.bag + "<span data-add-label>" + t("add") + " · " + money(p.price * pdpQty) + "</span></button></div></div>" +
+      trustHTML("pdp__trust") +
+      '<p class="pdp__desc">' + esc(L(p.description)) + "</p>" +
+      (includes.length ? '<div class="pdp__includes"><h2 class="pdp__sub">' + t("product.includes") + '</h2><ul>' +
+        includes.map(function (k) { return '<li><a href="product.html?id=' + k.id + (vid ? "&amp;v=" + vid : "") + '"><span class="pdp__mini" aria-hidden="true">' + art(k, "", vid) + "</span>" + esc(nameOf(k, vid || defVer(k))) + "</a></li>"; }).join("") + "</ul></div>" : "") +
+      '<dl class="pdp__specs">' +
+      (specs.size ? "<div><dt>" + t("product.size") + "</dt><dd>" + esc(L(specs.size)) + "</dd></div>" : "") +
+      (specs.finish ? "<div><dt>" + t("product.finish") + "</dt><dd>" + esc(L(specs.finish)) + "</dd></div>" : "") + "</dl>" +
       "</div></article>" +
-      '<section class="related" aria-labelledby="related-title"><h2 id="related-title" class="related__title">' + t("product.related") + "</h2>" +
-      '<ul class="grid grid--related">' + pick("all", 0, [p.id]).filter(function (x) { return x.category !== "packs"; }).slice(0, 4).map(function (x) { return cardHTML(x, "h3"); }).join("") + "</ul></section>";
+      (related.length ? '<section class="related" aria-labelledby="related-title"><h2 id="related-title" class="related__title">' + t("product.related") + "</h2>" +
+      '<ul class="grid grid--related">' + cardsHTML(related, "h3", false) + "</ul></section>" : "");
+  }
+  // switching version swaps only what changes: art, name, translation, the add button and the chips (no blank flash, no layout jump)
+  function switchPdpVersion(v) {
+    var p = byId(qs("id")); if (!p || !p.versions) return;
+    pdpVer = v;
+    history.replaceState(null, "", location.pathname + "?id=" + encodeURIComponent(p.id) + "&v=" + v);
+    var n = titleOf(p, v);
+    document.title = n + " · Fortabella";
+    var media = document.querySelector("[data-pdp-media]");
+    var img = media && media.querySelector("img");
+    var src = imgOf(p, v);
+    if (img && src) { var pre = new Image(); pre.onload = function () { img.src = src; img.alt = n + " sticker"; }; pre.src = src; }
+    else if (media) media.innerHTML = art(p, "sticker--hero", v);
+    ["[data-pdp-name]", "[data-pdp-crumb]"].forEach(function (s) { var el = document.querySelector(s); if (el) el.textContent = n; });
+    var m = document.querySelector("[data-pdp-meaning]"); if (m) m.textContent = meaningOf(p, v);
+    var add = document.querySelector(".pdp__add"); if (add) { add.setAttribute("data-ver", v); add.setAttribute("aria-label", t("add.aria", { name: n })); }
+    document.querySelectorAll("[data-ver-btn]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ver-btn") === v)); });
+    if (isPack(p)) document.querySelectorAll(".pdp__includes li").forEach(function (li, i) {
+      var k = byId(p.includes[i]); if (!k) return;
+      li.innerHTML = '<a href="product.html?id=' + k.id + "&amp;v=" + v + '"><span class="pdp__mini" aria-hidden="true">' + art(k, "", v) + "</span>" + esc(nameOf(k, v)) + "</a>";
+    });
   }
 
   /* ---------- i18n ---------- */
@@ -577,24 +709,29 @@
       var label = span ? span.textContent : "";
       if (span) span.textContent = t("added");
       clearTimeout(el._t);
-      el._t = setTimeout(function () { el.classList.remove("is-added"); if (span) span.textContent = label; }, 1600);
+      el._t = setTimeout(function () { el.classList.remove("is-added"); if (span) span.textContent = label; syncPdp(); }, 1600);
       return;
     }
     if (e.target.closest("[data-cart-open]")) { openCart(); return; }
     if (e.target.closest("[data-cart-close]")) { closeCart(); return; }
     if ((el = e.target.closest("[data-line-inc]"))) { var a = el.getAttribute("data-line-inc"); setQty(a, lineByKey(a).qty + 1); focusAfter("[data-line-inc='" + a + "']"); return; }
     if ((el = e.target.closest("[data-line-dec]"))) { var b = el.getAttribute("data-line-dec"); setQty(b, lineByKey(b).qty - 1); focusAfter("[data-line-dec='" + b + "']", "[data-cart-close]"); return; }
-    if ((el = e.target.closest("[data-ver-btn]"))) {
-      pdpVer = el.getAttribute("data-ver-btn");
-      var pid = qs("id");
-      history.replaceState(null, "", location.pathname + "?id=" + encodeURIComponent(pid) + "&v=" + pdpVer);
-      renderProduct(); syncPdp();
-      var vb = document.querySelector('[data-ver-btn="' + pdpVer + '"]'); if (vb) vb.focus();
+    if ((el = e.target.closest("[data-ver-btn]"))) { switchPdpVersion(el.getAttribute("data-ver-btn")); return; }
+    if ((el = e.target.closest("[data-card-ver]"))) {
+      var li = el.closest(".p-card"), cp = li && byId(li.getAttribute("data-id")), cv = el.getAttribute("data-card-ver");
+      if (!cp) return;
+      var wrap = document.createElement("ul");
+      wrap.innerHTML = cardHTML(cp, li.getAttribute("data-h"), cv, true);
+      var fresh = wrap.firstChild;
+      li.replaceWith(fresh);
+      var fb = fresh.querySelector('[data-card-ver="' + cv + '"]'); if (fb) fb.focus();
       return;
     }
-    if ((el = e.target.closest("[data-line-remove]"))) { setQty(el.getAttribute("data-line-remove"), 0); focusAfter("[data-cart-close]"); return; }
+    if ((el = e.target.closest("[data-line-remove]"))) { setQty(el.getAttribute("data-line-remove"), 0); focusAfter("[data-undo]", "[data-cart-close]"); return; }
+    if (e.target.closest("[data-undo]")) { undoRemove(); focusAfter(".cart-line__name", "[data-cart-close]"); return; }
     if (e.target.closest("[data-checkout]")) {
       if (CAT.checkoutUrl) { location.href = CAT.checkoutUrl; return; }
+      checkoutTried = true;
       var m = document.querySelector("[data-checkout-msg]"); if (m) m.hidden = false; return;
     }
     if (e.target.closest("[data-lang-toggle]")) { setLang(lang === "en" ? "es" : "en"); return; }
@@ -612,6 +749,12 @@
     var d = document.querySelector("dialog.cart");
     if (d && e.target === d) closeCart(); // backdrop click
   });
+  // keep the cart in step when she has the shop open in two tabs
+  window.addEventListener("storage", function (e) {
+    if (e.key !== CART_KEY) return;
+    try { cart = (JSON.parse(e.newValue) || []).filter(function (it) { return byId(it.id) && it.qty > 0; }); } catch (x) { cart = []; }
+    renderCartCount(); renderCart();
+  });
   document.addEventListener("cancel", function (e) {
     if (e.target.matches && e.target.matches("dialog.cart")) { e.preventDefault(); closeCart(); }
   }, true);
@@ -619,7 +762,11 @@
     var el = document.querySelector(sel) || (fallback && document.querySelector(fallback));
     if (el) el.focus();
   }
-  function syncPdp() { var o = document.querySelector("[data-pdp-qty]"); if (o) o.textContent = pdpQty; }
+  function syncPdp() {
+    var o = document.querySelector("[data-pdp-qty]"); if (o) o.textContent = pdpQty;
+    var add = document.querySelector(".pdp__add"), lab = add && add.querySelector("[data-add-label]");
+    if (lab && !add.classList.contains("is-added")) lab.textContent = t("add") + " · " + money(+add.getAttribute("data-price-each") * pdpQty);
+  }
 
   /* ---------- reveals & hero watch ---------- */
   var io;

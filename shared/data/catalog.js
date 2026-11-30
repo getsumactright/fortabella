@@ -18,6 +18,14 @@ window.FORTABELLA = {
   checkoutUrl: "",
   instagram: "https://www.instagram.com/fortabellastickers",
 
+  // Reassurance shown under the buy button and in the cart.
+  // SAMPLE TEXT: confirm shipping method, materials and wording with the client before launch.
+  trust: [
+    { en: "Ships in a padded envelope", es: "Se envía en sobre acolchado" },
+    { en: "Waterproof vinyl, made for your water bottle", es: "Vinil a prueba de agua, hecho para tu botella" },
+    { en: "From a Latina-owned shop", es: "De una tienda de una Latina" }
+  ],
+
   categories: [
     { id: "glam",  name: { en: "Gym & glam",          es: "Gym y glamour" } },
     { id: "vida",  name: { en: "Coffee & companions", es: "Cafecito y compañía" } },
@@ -98,9 +106,15 @@ window.FORTABELLA = {
       price: 15,
       featured: false,
       includes: ["lifting-and-lashes", "cafecito-y-kettlebells", "pets-and-heavy-sets", "lipstick-and-lifting"],
+      // the pack comes all-English or all-Spanish; it stays one card on split grids
+      split: false,
+      versions: [
+        { id: "en", name: { en: "Starter Pack, English", es: "Paquete Inicial, en inglés" } },
+        { id: "es", name: { en: "Starter Pack, Spanish", es: "Paquete Inicial, en español" } }
+      ],
       description: {
-        en: "One of each design in one envelope, in the language you are shopping in. A first set for you, or a gift for your gym friend.",
-        es: "Uno de cada diseño en un sobre, en el idioma en que compras. Tu primer set, o un regalo para tu amiga del gym."
+        en: "One of each design in one envelope, all in the language you choose. A first set for you, or a gift for your gym friend.",
+        es: "Uno de cada diseño en un sobre, todos en el idioma que elijas. Tu primer set, o un regalo para tu amiga del gym."
       },
       specs: { size: { en: "4 stickers", es: "4 stickers" }, finish: { en: "Waterproof vinyl", es: "Vinil a prueba de agua" } },
       art: { shape: "pack" }

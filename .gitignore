@@ -10,3 +10,4 @@
 
 # client originals (large; the web-sized copies ship in shared/)
 source/client/
+.impeccable/live/

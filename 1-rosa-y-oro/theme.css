@@ -126,3 +126,9 @@ h1, h2, h3, .cart__title { font-family: var(--font-display); font-weight: 500; l
 .story__collage .sticker:nth-child(1) { left: 0; top: 0; width: 46%; }
 .story__collage .sticker:nth-child(2) { right: 2%; left: auto; top: 2%; width: 42%; }
 .story__collage .sticker:nth-child(3) { left: 22%; bottom: 0; width: 56%; }
+/* collection rows keep name | count | art order (the engine renders art first) */
+.feel__list .cat__link { grid-template-areas: "name count art"; }
+.feel__list .cat__name { grid-area: name; }
+.feel__list .cat__count { grid-area: count; }
+.feel__list .cat__art { grid-area: art; }
+.p-card__seg { align-self: center; }

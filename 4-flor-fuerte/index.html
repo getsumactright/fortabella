@@ -11,23 +11,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&family=Montserrat:wght@800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/css/core.css">
-<link rel="stylesheet" href="theme.css">
-<script src="../shared/data/catalog.js"></script>
+<link rel="stylesheet" href="../shared/css/core.css?v=20261130d">
+<link rel="stylesheet" href="theme.css?v=20261130d">
+<script src="../shared/data/catalog.js?v=20261130d"></script>
 <script>
 window.PAGE_COPY = {
   en: {
     "hero.title": "Strength is beauty, in two languages",
     "hero.sub": "Fitness stickers in English and en español from a Latina-owned shop. For your water bottle, your planner and your gym bag.",
     "hero.cta": "Shop stickers",
-    "hero.more": "See the favorites",
+    "hero.more": "Get the Starter Pack",
+    "pick.aria": "Add I Love Lipstick and Lifting, English version, to cart",
+    "pick.art": "I Love Lipstick and Lifting sticker",
     "pick.add": "Add",
-    "favs.title": "The whole collection",
+    "favs.title": "The designs",
     "favs.link": "See every sticker",
     "vow.a": "Fuerte.",
     "vow.b": "Y bella.",
     "vow.p1": "Fortabella is a Latina-owned sticker company for women who love fitness. Our logo wraps the name in roses because strength and beauty grow from the same root.",
-    "vow.p2": "Every sticker carries one of those words in English, in Spanish, or in both.",
+    "vow.p2": "Each sticker is a small reminder to carry with you: strong and beautiful, in the language that sounds like you.",
     "petals.title": "Pick a collection",
     "story.title": "Made to go where you train",
     "story.p1": "Stick them on a water bottle, a lifting belt, a planner, a laptop or the mirror where you check your form.",
@@ -42,14 +44,16 @@ window.PAGE_COPY = {
     "hero.title": "La fortaleza es belleza, en dos idiomas",
     "hero.sub": "Stickers de fitness en español y in English, de una tienda de una Latina. Para tu botella, tu agenda y tu mochila del gym.",
     "hero.cta": "Ver stickers",
-    "hero.more": "Ver los favoritos",
+    "hero.more": "Ver el Paquete Inicial",
+    "pick.aria": "Agregar Amo el Labial y Levantar Pesas, versión en español, al carrito",
+    "pick.art": "Sticker Amo el Labial y Levantar Pesas",
     "pick.add": "Agregar",
-    "favs.title": "Toda la colección",
+    "favs.title": "Los diseños",
     "favs.link": "Ver todos los stickers",
     "vow.a": "Fuerte.",
     "vow.b": "Y bella.",
     "vow.p1": "Fortabella es una compañía de stickers de una Latina, para mujeres que aman el fitness. Nuestro logo envuelve el nombre en rosas porque la fuerza y la belleza crecen de la misma raíz.",
-    "vow.p2": "Cada sticker lleva una de esas palabras en inglés, en español, o en los dos.",
+    "vow.p2": "Cada sticker es un recordatorio que llevas contigo: fuerte y bella, en el idioma que suena a ti.",
     "petals.title": "Escoge una colección",
     "story.title": "Hechos para ir donde entrenas",
     "story.p1": "Pégalos en tu botella, tu cinturón de pesas, tu agenda, tu laptop o el espejo donde revisas tu forma.",
@@ -69,7 +73,7 @@ window.PAGE_COPY = {
 <main id="main">
   <section class="hero" data-hero aria-labelledby="hero-title">
     <div class="wrap hero__grid">
-      <div>
+      <div class="hero__copy">
         <div class="hero__logo" data-hero-logo>
           <img src="../shared/brand/logo-mark.webp" width="1526" height="792" alt="Fortabella" fetchpriority="high">
         </div>
@@ -77,16 +81,16 @@ window.PAGE_COPY = {
         <p class="hero__sub" data-i18n="hero.sub">Fitness stickers in English and en español from a Latina-owned shop.</p>
         <div class="hero__actions">
           <a class="btn btn--outline-light" href="shop.html" data-i18n="hero.cta">Shop stickers</a>
-          <a class="link-light" href="#favorites" data-i18n="hero.more">See the favorites</a>
+          <a class="link-light" href="product.html?id=paquete-inicial" data-i18n="hero.more">Get the Starter Pack</a>
         </div>
       </div>
 
       <div class="bloom-stage">
         <img class="bloom" src="../shared/brand/rose.webp" width="430" height="400" alt="" aria-hidden="true" fetchpriority="high">
         <div class="bloom-pick">
-          <a class="bloom-pick__art" href="product.html?id=cafecito-y-kettlebells" aria-label="Cafecito y Kettlebells" data-art="cafecito-y-kettlebells"></a>
-          <p class="bloom-pick__tag"><span data-name="cafecito-y-kettlebells">Cafecito y Kettlebells</span><strong data-price="cafecito-y-kettlebells"></strong>
-            <button class="btn btn--gold" type="button" data-add="cafecito-y-kettlebells"><span data-i18n="pick.add">Add</span></button></p>
+          <a class="bloom-pick__art" href="product.html?id=lipstick-and-lifting" aria-label="I Love Lipstick and Lifting sticker" data-i18n-aria="pick.art" data-art="lipstick-and-lifting"></a>
+          <p class="bloom-pick__tag"><span data-name="lipstick-and-lifting">I Love Lipstick and Lifting</span><strong data-price="lipstick-and-lifting"></strong>
+            <button class="btn btn--gold" type="button" data-add="lipstick-and-lifting" data-i18n-aria="pick.aria"><span data-i18n="pick.add">Add</span></button></p>
         </div>
       </div>
     </div>
@@ -95,20 +99,20 @@ window.PAGE_COPY = {
   <section class="favs" id="favorites" aria-labelledby="favs-title">
     <div class="wrap">
       <div class="favs__head">
-        <h2 id="favs-title" class="favs__title" data-i18n="favs.title">The whole collection</h2>
+        <h2 id="favs-title" class="favs__title" data-i18n="favs.title">The designs</h2>
         <a class="favs__link" href="shop.html"><span data-i18n="favs.link">See every sticker</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <ul class="grid" data-products data-filter="all" data-heading="h3"></ul>
+      <ul class="grid" data-products data-filter="lifting-and-lashes,cafecito-y-kettlebells,pets-and-heavy-sets,lipstick-and-lifting" data-heading="h3"></ul>
     </div>
   </section>
 
-  <section class="vow" aria-labelledby="vow-title">
+  <section class="vow" id="story" aria-labelledby="vow-title">
     <div class="wrap vow__grid">
       <h2 id="vow-title" class="vow__title" lang="es"><span data-i18n="vow.a">Fuerte.</span><span data-i18n="vow.b">Y bella.</span></h2>
       <div class="vow__text">
         <p data-i18n="vow.p1">Fortabella is a Latina-owned sticker company for women who love fitness.</p>
-        <p data-i18n="vow.p2">Every sticker carries one of those words.</p>
+        <p data-i18n="vow.p2">Each sticker is a small reminder to carry with you.</p>
       </div>
     </div>
   </section>
@@ -116,11 +120,11 @@ window.PAGE_COPY = {
   <section class="petals" aria-labelledby="petals-title">
     <div class="wrap">
       <h2 id="petals-title" class="petals__title" data-i18n="petals.title">Pick a collection</h2>
-      <ul class="petals__list" data-categories></ul>
+      <ul class="petals__list" data-categories data-exclude="packs"></ul>
     </div>
   </section>
 
-  <section class="story" id="story" aria-labelledby="story-title">
+  <section class="story" id="where" aria-labelledby="story-title">
     <div class="wrap story__grid">
       <div>
         <h2 id="story-title" class="story__title" data-i18n="story.title">Made to go where you train</h2>
@@ -136,6 +140,7 @@ window.PAGE_COPY = {
           <h3 class="packcard__title" data-i18n="pack.title">Starter Pack</h3>
           <p class="packcard__sub" data-i18n="pack.sub">All four designs in one envelope.</p>
           <p class="packcard__price" data-price="paquete-inicial"></p>
+          <p class="packcard__save" data-saving="paquete-inicial"></p>
           <button class="btn btn--primary" type="button" data-add="paquete-inicial"><span data-i18n="pack.cta">Add the pack</span></button>
           <a class="packcard__more" href="product.html?id=paquete-inicial" data-i18n="pack.more">See what's inside</a>
         </div>
@@ -145,6 +150,6 @@ window.PAGE_COPY = {
 </main>
 
 <div data-site-footer></div>
-<script src="../shared/js/store.js"></script>
+<script src="../shared/js/store.js?v=20261130d"></script>
 </body>
 </html>
