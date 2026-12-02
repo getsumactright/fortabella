@@ -34,19 +34,19 @@
         "rule": "cramped-padding",
         "value": "*",
         "files": [
-          "4-flor-fuerte/index.html"
+          "index.html"
         ],
         "createdAt": "2026-11-25T16:55:41.120Z",
-        "reason": "Claude, verified in 1440/768/390 renders: flagged full-bleed sections and panels inset their text through .wrap or own padding from the external stylesheet; static scan cannot see it"
+        "reason": "Claude, verified in 1440/768/390 renders: flagged full-bleed sections and panels inset their text through .wrap or own padding from the external stylesheet; static scan cannot see it; Flor home moved to the site root 2026-12-02"
       },
       {
         "rule": "cramped-padding",
         "value": "*",
         "files": [
-          "index.html"
+          "demos/index.html"
         ],
         "createdAt": "2026-11-25T16:55:41.136Z",
-        "reason": "Claude, verified in 1440/768/390 renders: flagged full-bleed sections and panels inset their text through .wrap or own padding from the external stylesheet; static scan cannot see it"
+        "reason": "Claude, verified in 1440/768/390 renders: flagged full-bleed sections and panels inset their text through .wrap or own padding from the external stylesheet; static scan cannot see it; hub moved to demos/ 2026-12-02"
       },
       {
         "rule": "cream-palette",
@@ -61,10 +61,12 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "4-flor-fuerte/*.html"
+          "index.html",
+          "shop.html",
+          "product.html"
         ],
         "createdAt": "2026-11-25T16:55:41.165Z",
-        "reason": "Claude: cream is the Fortabella logo's own letter colour, used as tattoo-flash paper (Flash Sheet) and page ground (Flor Fuerte)"
+        "reason": "Claude: cream is the Fortabella logo's own letter colour, used as tattoo-flash paper (Flash Sheet) and page ground (Flor Fuerte); files moved to the site root 2026-12-02"
       },
       {
         "rule": "design-system-font",
