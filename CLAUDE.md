@@ -9,12 +9,13 @@ design system: `DESIGN.md`.
 
 ## Layout
 
-- `index.html` — presenter hub for the four directions (noindex)
+- `index.html`, `shop.html`, `product.html` — **the live site: Flor Fuerte** (moved to the root 2026-12-02); its theme stays in `4-flor-fuerte/theme.css`
+- `demos/index.html` — presenter hub for the four directions (noindex)
 - `1-rosa-y-oro/` — blush boutique, logo centred, stickers in arched niches; Bodoni Moda + Jost
 - `2-terciopelo/` — black velvet jewelry box: generated velvet plates in `2-terciopelo/img/` (cushion behind every sticker, velvet hero ground), gold buy colour; Marcellus + Jost
 - `3-flash-sheet/` — tattoo flash sheet in thick black linework, bilingual glossary; Grenze Gotisch + Archivo
-- `4-flor-fuerte/` — crimson fields, the logo's own painted rose (`shared/brand/rose.webp`) turning behind the hero sticker; Gloock + Figtree
-- Each demo: `index.html` (home), `shop.html` (filters, `?cat=`), `product.html?id=<id>`, `theme.css`
+- `4-flor-fuerte/` — `theme.css` for the root pages (crimson fields, the logo's own rose held still behind the hero sticker; Gloock + Figtree), plus redirect stubs so old `/4-flor-fuerte/*.html` links land on the root pages
+- Each demo (1–3, and Flor at the root): `index.html` (home), `shop.html` (filters, `?cat=`), `product.html?id=<id>`, `theme.css`
 - `shared/data/catalog.js` — **the one file to edit to add stickers, categories, prices**; `checkoutUrl` goes here at launch
 - `shared/js/store.js` — engine: header/footer/cart dialog injection, EN/ES strings, grids, shop, product page, cart (localStorage key `fortabella:cart:<demo>`), sticker SVG renderer
 - `shared/css/core.css` — structure shared by all demos; each `theme.css` sets tokens and the look
@@ -39,5 +40,6 @@ Static HTML, no build step. Preview: `python3 -m http.server 8850` from this fol
 ## Deploy
 
 - Own git repo → `getsumactright/fortabella` (public; listed in the umbrella `.gitignore`).
-- Live: https://getsumactright.github.io/fortabella/ (GitHub Pages, `main` branch root; all pages `noindex`). Pushing to `main` redeploys in about 30 seconds.
+- Live: https://fortabellashop.com (GitHub Pages, `main` branch root, custom domain via `CNAME`; all pages `noindex`). Pitch hub: https://fortabellashop.com/demos/
+- DNS lives in Cloudflare (zone fortabellashop.com): four A records on `@` to 185.199.108-111.153 and `www` CNAME to getsumactright.github.io, all **DNS only** (grey cloud) so GitHub can issue and renew the HTTPS certificate. Product image paths in `catalog.js` are written `../shared/...`; `store.js` resolves them against its own folder, so pages at any depth work. Pushing to `main` redeploys in about 30 seconds.
 - Not in git: `source/client/` (client originals), `.taste-skill/`, `.impeccable/review/` and other local tool output.

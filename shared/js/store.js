@@ -228,7 +228,9 @@
     var key = x.id === lang ? (lang === "en" ? "es" : "en") : lang;
     return x.meaning[key] || L(x.meaning);
   }
-  function imgOf(p, v) { var x = verOf(p, v); if (x && x.image) return x.image; return p.image ? L(p.image) : ""; }
+  // catalog paths are written as "../shared/…"; resolve them against this script's shared folder so any page depth works
+  function asset(path) { return path ? String(path).replace(/^(\.\.\/)+shared\//, BASE) : ""; }
+  function imgOf(p, v) { var x = verOf(p, v); if (x && x.image) return asset(x.image); return p.image ? asset(L(p.image)) : ""; }
 
   /* ---------- icons (one stroke family) ---------- */
   var ICON = {
