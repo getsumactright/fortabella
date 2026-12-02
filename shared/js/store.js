@@ -411,7 +411,8 @@
       '<li><a href="index.html#story">' + t("nav.story") + "</a></li>" +
       '<li><a href="' + CAT.instagram + '" rel="noopener" target="_blank">' + t("foot.follow") + "</a></li></ul></nav>" +
       '<p class="site-foot__small">© ' + new Date().getFullYear() + " Fortabella. " + t("foot.owned") + "</p>" +
-      '<p class="site-foot__small">' + t("foot.demo") + "</p>" +
+      // the live site (Flor Fuerte) drops the sample note; the pitch demos keep it
+      (DEMO === "flor" ? "" : '<p class="site-foot__small">' + t("foot.demo") + "</p>") +
       "</div></footer>";
   }
   function cartDialogHTML() {
