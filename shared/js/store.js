@@ -96,7 +96,6 @@
       "product.crumbs": "Breadcrumb",
       "foot.nav": "Footer",
       "foot.owned": "Latina-owned, bilingual, made for women who train.",
-      "foot.demo": "Demo design. Prices and shipping details are samples.",
       "foot.follow": "Follow @fortabellastickers",
       "motto.en": "Strength is beauty",
       "motto.es": "La fortaleza es belleza"
@@ -167,7 +166,6 @@
       "product.crumbs": "Ruta",
       "foot.nav": "Pie de página",
       "foot.owned": "De una Latina, bilingüe, hecho para mujeres que entrenan.",
-      "foot.demo": "Diseño de muestra. Los precios y los detalles de envío son ejemplos.",
       "foot.follow": "Síguenos @fortabellastickers",
       "motto.en": "Strength is beauty",
       "motto.es": "La fortaleza es belleza"
@@ -411,8 +409,6 @@
       '<li><a href="index.html#story">' + t("nav.story") + "</a></li>" +
       '<li><a href="' + CAT.instagram + '" rel="noopener" target="_blank">' + t("foot.follow") + "</a></li></ul></nav>" +
       '<p class="site-foot__small">© ' + new Date().getFullYear() + " Fortabella. " + t("foot.owned") + "</p>" +
-      // the live site (Flor Fuerte) drops the sample note; the pitch demos keep it
-      (DEMO === "flor" ? "" : '<p class="site-foot__small">' + t("foot.demo") + "</p>") +
       "</div></footer>";
   }
   function cartDialogHTML() {
