@@ -3,6 +3,8 @@
   Make Stripe match shared/data/catalog.js: one Stripe Product and one Price per
   sticker version (and per pack version), each Price tagged with the lookup key
   the checkout Worker uses: "fortabella:<id>" or "fortabella:<id>:<version>".
+  Each also gets a Spanish-labelled twin ("…@es", product id "…__es") at the same
+  price, which the Worker shows on Spanish checkouts. Plus the shipping rates.
 
     STRIPE_SECRET_KEY=sk_test_… node tools/stripe-sync.mjs           # dry run: prints the plan
     STRIPE_SECRET_KEY=sk_test_… node tools/stripe-sync.mjs --apply   # makes the changes
@@ -50,22 +52,23 @@ const CAT = ctx.window.FORTABELLA;
 const currency = String(CAT.currency || "USD").toLowerCase();
 
 const en = (f) => (f == null ? "" : typeof f === "object" ? f.en || "" : String(f));
+const es = (f) => (f == null ? "" : typeof f === "object" ? f.es || f.en || "" : String(f));
 const imageUrl = (p) => (p ? SITE + "/" + String(p).replace(/^(\.\.\/)+/, "") : "");
 
+// Stripe has no translated product names, so every sticker version gets a second,
+// Spanish-labelled Product and Price at the same amount. The Worker uses the "@es"
+// lookup key when the shopper's site is in Spanish.
 const wanted = [];
 for (const p of CAT.products) {
   const vs = p.versions && p.versions.length ? p.versions : [null];
   for (const v of vs) {
     const img = imageUrl((v && v.image) || en(p.image));
-    wanted.push({
-      key: PREFIX + p.id + (v ? ":" + v.id : ""),
-      productId: ("fortabella_" + p.id + (v ? "_" + v.id : "")).replace(/-/g, "_"),
-      name: v ? en(v.name) : en(p.name),
-      description: en(p.description),
-      images: img ? [img] : [],
-      cents: Math.round(Number(p.price) * 100),
-      metadata: { site: "fortabella", catalog_id: p.id, version: v ? v.id : "" }
-    });
+    const key = PREFIX + p.id + (v ? ":" + v.id : "");
+    const productId = ("fortabella_" + p.id + (v ? "_" + v.id : "")).replace(/-/g, "_");
+    const base = { images: img ? [img] : [], cents: Math.round(Number(p.price) * 100) };
+    const meta = { site: "fortabella", catalog_id: p.id, version: v ? v.id : "" };
+    wanted.push({ ...base, key, productId, name: v ? en(v.name) : en(p.name), description: en(p.description), metadata: { ...meta, label: "en" } });
+    wanted.push({ ...base, key: key + "@es", productId: productId + "__es", name: v ? es(v.name) : es(p.name), description: es(p.description), metadata: { ...meta, label: "es" } });
   }
 }
 

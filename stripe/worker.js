@@ -7,7 +7,9 @@
 
   Prices never come from the browser. Each cart line maps to a Stripe Price by
   its lookup key, "fortabella:<product id>" or "fortabella:<product id>:<version>",
-  which tools/stripe-sync.mjs creates from shared/data/catalog.js. The same keys
+  which tools/stripe-sync.mjs creates from shared/data/catalog.js. Spanish
+  checkouts use the Spanish-labelled twin, "…@es", at the same price, so Stripe's
+  page shows the Spanish names and descriptions. The same keys
   exist in test mode and live mode, so switching modes only means swapping the
   secret key.
 
@@ -25,6 +27,7 @@
 
 const STRIPE_API = "https://api.stripe.com/v1";
 const KEY_PREFIX = "fortabella:";
+const ES_SUFFIX = "@es";
 const MAX_LINES = 20;
 const MAX_QTY = 99;
 
@@ -52,14 +55,17 @@ export default {
     if (!items) return json({ error: "bad_cart" }, 400, cors);
     const lang = body.lang === "es" ? "es" : "en";
 
-    // look every line up by lookup key; anything Stripe doesn't know is refused
+    // look every line up by lookup key; anything Stripe doesn't know is refused.
+    // Spanish checkouts prefer the Spanish-labelled twin ("…@es") and fall back to the base price.
     const keys = items.map((it) => it.key);
-    const query = ["active=true", "limit=100"].concat(keys.map((k) => "lookup_keys[]=" + encodeURIComponent(k))).join("&");
+    const wantKeys = lang === "es" ? keys.flatMap((k) => [k, k + ES_SUFFIX]) : keys;
+    const query = ["active=true", "limit=100"].concat(wantKeys.map((k) => "lookup_keys[]=" + encodeURIComponent(k))).join("&");
     const prices = await stripe(env, "GET", "/prices?" + query);
     if (prices.error) return fail("price lookup", prices.error, cors);
-    const priceId = {}, unit = {};
-    for (const p of prices.data) { priceId[p.lookup_key] = p.id; unit[p.lookup_key] = p.unit_amount || 0; }
-    const missing = keys.filter((k) => !priceId[k]);
+    const byKey = {};
+    for (const p of prices.data) byKey[p.lookup_key] = p;
+    for (const it of items) it.price = (lang === "es" && byKey[it.key + ES_SUFFIX]) || byKey[it.key];
+    const missing = items.filter((it) => !it.price).map((it) => it.key);
     if (missing.length) return json({ error: "unknown_item", items: missing.map((k) => k.slice(KEY_PREFIX.length)) }, 409, cors);
 
     const form = new URLSearchParams();
@@ -71,12 +77,12 @@ export default {
     form.set("metadata[site]", "fortabellashop.com");
     form.set("metadata[lang]", lang);
     items.forEach((it, i) => {
-      form.set(`line_items[${i}][price]`, priceId[it.key]);
+      form.set(`line_items[${i}][price]`, it.price.id);
       form.set(`line_items[${i}][quantity]`, String(it.qty));
     });
     list(env.SHIP_COUNTRIES || "US").forEach((c, i) => form.set(`shipping_address_collection[allowed_countries][${i}]`, c.toUpperCase()));
     // flat shipping, or free once the sticker subtotal (Stripe's own prices) reaches the threshold
-    const subtotal = items.reduce((n, it) => n + unit[it.key] * it.qty, 0);
+    const subtotal = items.reduce((n, it) => n + (it.price.unit_amount || 0) * it.qty, 0);
     const freeOver = Number(env.FREE_SHIPPING_OVER) || 0;
     const rate = env.FREE_SHIPPING_RATE_ID && freeOver > 0 && subtotal >= freeOver ? env.FREE_SHIPPING_RATE_ID : env.SHIPPING_RATE_ID;
     if (rate) form.set("shipping_options[0][shipping_rate]", rate);

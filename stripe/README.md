@@ -10,6 +10,8 @@ How a sale works:
 
 Prices are never taken from the browser. Each sticker version has a Stripe Price tagged with a lookup key, `fortabella:<id>` or `fortabella:<id>:<en|es>`. `tools/stripe-sync.mjs` creates those prices from `shared/data/catalog.js`, so prices are only ever edited in the catalog.
 
+Stripe can't translate product names, so each version also has a Spanish-labelled twin at the same price: lookup key `…@es`, product id `…__es`, with the Spanish name and description from the catalog. When the shopper's site is in Spanish, the Worker uses the twin, so Stripe's Spanish checkout page and the order show Spanish text. If a twin is missing, it falls back to the English-labelled price.
+
 Do everything in **test mode** first. Test mode moves no money.
 
 ## 1. Access to the client's Stripe account
@@ -47,9 +49,11 @@ That run is a dry run: it prints the plan and changes nothing. Then run it with 
 STRIPE_SECRET_KEY=sk_test_… node tools/stripe-sync.mjs --apply
 ```
 
-It creates one product and one price per version:
+It creates one product and one price per version, each with a Spanish-labelled twin (18 in all):
 - four singles, three of which have EN and ES versions;
 - the Starter Pack, in EN and ES.
+
+In reports, the same sticker can appear under its English-labelled and Spanish-labelled product names; `metadata.catalog_id` and `metadata.version` are the same on both.
 
 Product images point at fortabellashop.com.
 
@@ -124,7 +128,7 @@ On fortabellashop.com:
    - the payment shows in the Dashboard's test-mode Payments with the right items, versions, shipping and address;
    - shipping is the flat rate below the free-shipping amount and $0 at or above it;
    - the test receipt email arrived;
-   - Spanish works: switch the site to ES first and the Checkout page appears in Spanish;
+   - Spanish works: switch the site to ES first and the Checkout page appears in Spanish, with the Spanish pack names and descriptions;
    - cancelling works: Stripe's back arrow returns to the shop with the cart reopened.
 
 ## 7. Go live
