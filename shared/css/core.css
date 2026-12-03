@@ -351,3 +351,6 @@ img.sticker { object-fit: contain; filter: none; }
 
 /* checkout button while Stripe opens */
 .btn[aria-busy="true"] { cursor: progress; opacity: 0.85; transform: none; }
+/* free-shipping progress in the cart foot */
+.cart__ship { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+.cart__ship .icon { width: 18px; height: 18px; flex: none; }

@@ -103,6 +103,43 @@ for (const w of wanted) {
   console.log(`${notes.length ? "•" : "✓"} ${w.key.padEnd(42)} ${w.name}${notes.length ? "  →  " + notes.join(", ") : ""}`);
 }
 
+// ---------- shipping rates (catalog.shipping → Stripe; the Worker reads their ids from wrangler.toml) ----------
+const ship = CAT.shipping || {};
+const shipIds = {};
+if (ship.flat == null) {
+  console.log("\n– shipping: not set (catalog.js shipping.flat is null), so checkout charges no shipping");
+} else {
+  const wantRates = [{ kind: "flat", cents: Math.round(Number(ship.flat) * 100), name: "Shipping · Envío" }];
+  if (Number(ship.freeOver) > 0) wantRates.push({ kind: "free", cents: 0, name: "Free shipping · Envío gratis" });
+  const have = [];
+  let next;
+  do {
+    const pg = must(await stripe("GET", "/shipping_rates?active=true&limit=100" + (next ? "&starting_after=" + next : "")));
+    have.push(...pg.data.filter((r) => r.metadata && r.metadata.site === "fortabella"));
+    next = pg.has_more ? pg.data[pg.data.length - 1].id : null;
+  } while (next);
+  console.log("");
+  for (const kind of ["flat", "free"]) {
+    const w = wantRates.find((x) => x.kind === kind);
+    const cur = have.filter((r) => r.metadata.kind === kind);
+    const match = w && cur.find((r) => r.fixed_amount && r.fixed_amount.amount === w.cents && r.fixed_amount.currency === currency && r.display_name === w.name);
+    if (w && match) {
+      shipIds[kind] = match.id;
+      console.log(`✓ shipping:${kind.padEnd(33)} ${w.name}, ${money(w.cents)}`);
+    } else if (w) {
+      changes++;
+      console.log(`• shipping:${kind.padEnd(33)} ${w.name}, ${money(w.cents)}  →  create shipping rate`);
+      if (APPLY) shipIds[kind] = must(await stripe("POST", "/shipping_rates", { display_name: w.name, type: "fixed_amount", fixed_amount: { amount: w.cents, currency }, metadata: { site: "fortabella", kind } })).id;
+    }
+    for (const old of cur) {
+      if (old === match) continue;
+      changes++;
+      console.log(`• shipping:${kind.padEnd(33)} archive old rate ${old.id}`);
+      if (APPLY) must(await stripe("POST", "/shipping_rates/" + old.id, { active: false }));
+    }
+  }
+}
+
 // Fortabella products in Stripe that the catalog no longer has
 const keep = new Set(wanted.map((w) => w.productId));
 let after;
@@ -125,6 +162,17 @@ for (const p of stale) {
 }
 
 console.log(`\n${changes ? changes + " change(s) " + (APPLY ? "made." : "planned. Re-run with --apply to make them.") : "Stripe already matches the catalog."}`);
+
+if (ship.flat != null) {
+  const id = (k) => shipIds[k] || (APPLY ? "" : "(created on --apply)");
+  const over = Number(ship.freeOver) > 0 ? String(Math.round(Number(ship.freeOver) * 100)) : "0";
+  console.log(`
+Shipping settings for the checkout Worker. They must match stripe/wrangler.toml [vars];
+if they don't, update it and run: cd stripe && npx wrangler deploy
+  SHIPPING_RATE_ID = "${id("flat")}"
+  FREE_SHIPPING_RATE_ID = "${Number(ship.freeOver) > 0 ? id("free") : ""}"
+  FREE_SHIPPING_OVER = "${over}"`);
+}
 
 // ---------- helpers ----------
 function money(c) { return (c / 100).toLocaleString("en-US", { style: "currency", currency: currency.toUpperCase() }); }

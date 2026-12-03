@@ -15,7 +15,10 @@
     STRIPE_SECRET_KEY      secret: sk_test_… or rk_test_… (sk_live_… at launch)
     ALLOWED_ORIGINS        comma-separated site origins allowed to call this
     SHIP_COUNTRIES         comma-separated ISO country codes, e.g. "US" or "US,PR,CA"
-    SHIPPING_RATE_IDS      comma-separated Stripe shipping rate ids (shr_…), up to 5
+    SHIPPING_RATE_ID       the flat shipping rate (shr_…); empty = no shipping charge
+    FREE_SHIPPING_RATE_ID  the $0 shipping rate (shr_…) offered once the subtotal reaches…
+    FREE_SHIPPING_OVER     …this many cents, e.g. "2500"; "0" = never free
+                           tools/stripe-sync.mjs creates both rates and prints these three lines.
     AUTOMATIC_TAX          "true" to let Stripe Tax add sales tax
     ALLOW_PROMOTION_CODES  "true" to show a promo code field
 */
@@ -54,8 +57,8 @@ export default {
     const query = ["active=true", "limit=100"].concat(keys.map((k) => "lookup_keys[]=" + encodeURIComponent(k))).join("&");
     const prices = await stripe(env, "GET", "/prices?" + query);
     if (prices.error) return fail("price lookup", prices.error, cors);
-    const priceId = {};
-    for (const p of prices.data) priceId[p.lookup_key] = p.id;
+    const priceId = {}, unit = {};
+    for (const p of prices.data) { priceId[p.lookup_key] = p.id; unit[p.lookup_key] = p.unit_amount || 0; }
     const missing = keys.filter((k) => !priceId[k]);
     if (missing.length) return json({ error: "unknown_item", items: missing.map((k) => k.slice(KEY_PREFIX.length)) }, 409, cors);
 
@@ -72,7 +75,11 @@ export default {
       form.set(`line_items[${i}][quantity]`, String(it.qty));
     });
     list(env.SHIP_COUNTRIES || "US").forEach((c, i) => form.set(`shipping_address_collection[allowed_countries][${i}]`, c.toUpperCase()));
-    list(env.SHIPPING_RATE_IDS).slice(0, 5).forEach((id, i) => form.set(`shipping_options[${i}][shipping_rate]`, id));
+    // flat shipping, or free once the sticker subtotal (Stripe's own prices) reaches the threshold
+    const subtotal = items.reduce((n, it) => n + unit[it.key] * it.qty, 0);
+    const freeOver = Number(env.FREE_SHIPPING_OVER) || 0;
+    const rate = env.FREE_SHIPPING_RATE_ID && freeOver > 0 && subtotal >= freeOver ? env.FREE_SHIPPING_RATE_ID : env.SHIPPING_RATE_ID;
+    if (rate) form.set("shipping_options[0][shipping_rate]", rate);
     if (env.AUTOMATIC_TAX === "true") form.set("automatic_tax[enabled]", "true");
     if (env.ALLOW_PROMOTION_CODES === "true") form.set("allow_promotion_codes", "true");
 

@@ -11,7 +11,7 @@ web
 - **Code:** static HTML/CSS/JS with no build step.
 - **Data:** products live in one data file (`shared/data/catalog.js`), so adding a sticker, pack, language version or category is one new entry.
 - **Cart:** client-side and saved per browser.
-- **Checkout:** Stripe Checkout, through a small Cloudflare Worker (`stripe/`) that turns the cart into a Stripe Checkout page. It is built but not yet connected to the client's Stripe account. Until `checkoutApi` is set in the catalog, the cart shows a "checkout opens at launch" note. Setup is in `stripe/README.md`.
+- **Checkout:** Stripe Checkout, through a small Cloudflare Worker (`stripe/`) that turns the cart into a Stripe Checkout page. It is connected to the client's Stripe account in test mode but not yet switched on for shoppers. Until `checkoutApi` is set in the catalog, the cart shows a "checkout opens at launch" note. Setup is in `stripe/README.md`.
 - **Hosting:** GitHub Pages from the `main` branch, on the custom domain fortabellashop.com.
 
 ## Users
@@ -42,8 +42,9 @@ Bilingual fitness designs with cultura, motivation and personality, because bein
 - **Pages:** home, shop (category filters via `?cat=`), product detail (`product.html?id=`), a cart drawer, and a thank-you page after payment.
 - **Undecided, so treat as placeholders:**
   - prices (currently $4.50 per single and $15 for the pack);
-  - sizes, finishes and shipping rates;
-  - shipping rates and tax settings in Stripe.
+  - sizes and finishes;
+  - tax settings in Stripe.
+- **Shipping:** US only, $1.50 flat, free once the stickers reach $20 (set 2026-12-02). The amounts live in `catalog.js` and the cart shows how much more is needed for free shipping.
 - **Spanish copy:** the Spanish versions of the client's homepage copy (applied 2026-12-02) were translated by us and need the client's review.
 
 ## Brand Commitments

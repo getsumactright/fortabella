@@ -30,7 +30,7 @@ The client does this; no one shares a password:
 - **Branding** (Settings → Branding): logo, rose `#9e0f35`, gold `#f2b51c`. Checkout uses these.
 - **Public details** (Settings → Business → Public details): business name, support email, statement descriptor.
 - **Email receipts** (Settings → Customer emails): turn on **Successful payments**. The thank-you page tells shoppers a receipt is on its way.
-- **Shipping rates** (Product catalog → Shipping rates): create the client's rates, such as a US flat rate and free shipping over a set amount. Copy each `shr_…` id.
+- **Shipping** is not set up here. The amounts live in `catalog.js` (`shipping.flat`, `shipping.freeOver`), and the sync script in step 3 creates the matching Stripe shipping rates.
 - **Tax** (optional): set up Stripe Tax if the client collects sales tax.
 
 ## 3. Create the products and prices
@@ -55,6 +55,16 @@ Product images point at fortabellashop.com.
 
 Re-run it whenever a price, name or sticker changes in `catalog.js`. A changed price gets a new Stripe Price and the old one is archived. `--prune` archives products that were removed from the catalog.
 
+It also creates the shipping rates from `catalog.js`: a flat rate, "Shipping · Envío", and, when `freeOver` is above 0, a $0 rate, "Free shipping · Envío gratis". When an amount changes it creates a new rate and archives the old one. At the end it prints three lines:
+
+```
+  SHIPPING_RATE_ID = "shr_…"
+  FREE_SHIPPING_RATE_ID = "shr_…"
+  FREE_SHIPPING_OVER = "2000"
+```
+
+Copy them into `wrangler.toml` under `[vars]` and deploy the Worker again (step 4). The Worker charges the flat rate, or the free rate once the sticker subtotal, priced by Stripe, reaches `FREE_SHIPPING_OVER` cents. The cart on the site reads the same `catalog.js` amounts to show how much more is needed for free shipping.
+
 ## 4. Deploy the Worker
 
 **Option A, with the command line** (from this `stripe/` folder):
@@ -71,7 +81,7 @@ npx wrangler deploy
 npx wrangler secret put STRIPE_SECRET_KEY
 ```
 
-The last command asks you to paste the `rk_test_…` key. `wrangler.toml` serves the Worker at `checkout.fortabellashop.com`, and Cloudflare adds that DNS record itself; the site's own GitHub records are untouched. Put the `shr_…` ids in `SHIPPING_RATE_IDS` in `wrangler.toml` and deploy again.
+The last command asks you to paste the `rk_test_…` key. `wrangler.toml` serves the Worker at `checkout.fortabellashop.com`, and Cloudflare adds that DNS record itself; the site's own GitHub records are untouched. After the shipping settings from step 3 are in `wrangler.toml`, run `npx wrangler deploy` again.
 
 **Option B, in the Cloudflare dashboard:**
 
@@ -79,7 +89,7 @@ The last command asks you to paste the `rk_test_…` key. `wrangler.toml` serves
 2. Choose **Edit code**, replace the starter with the contents of `worker.js`, and deploy.
 3. Under **Settings → Variables and Secrets**:
    - Add `STRIPE_SECRET_KEY` as a **Secret**, holding the `rk_test_…` key.
-   - Add the plain-text variables listed in `wrangler.toml`: `ALLOWED_ORIGINS`, `SHIP_COUNTRIES`, `SHIPPING_RATE_IDS`, `AUTOMATIC_TAX` and `ALLOW_PROMOTION_CODES`.
+   - Add the plain-text variables listed in `wrangler.toml`: `ALLOWED_ORIGINS`, `SHIP_COUNTRIES`, `SHIPPING_RATE_ID`, `FREE_SHIPPING_RATE_ID`, `FREE_SHIPPING_OVER`, `AUTOMATIC_TAX` and `ALLOW_PROMOTION_CODES`.
 4. Under **Settings → Domains & Routes → Add → Custom domain**, add `checkout.fortabellashop.com`.
 
 | Variable | Meaning | Default |
@@ -87,7 +97,9 @@ The last command asks you to paste the `rk_test_…` key. `wrangler.toml` serves
 | `STRIPE_SECRET_KEY` | secret: the restricted key | — |
 | `ALLOWED_ORIGINS` | sites allowed to start a checkout | `https://fortabellashop.com,https://www.fortabellashop.com` |
 | `SHIP_COUNTRIES` | countries Stripe accepts addresses from | `US` |
-| `SHIPPING_RATE_IDS` | `shr_…` ids, comma-separated, up to 5 | none |
+| `SHIPPING_RATE_ID` | the flat shipping rate (`shr_…`), printed by the sync | none: no shipping charged |
+| `FREE_SHIPPING_RATE_ID` | the $0 shipping rate (`shr_…`), printed by the sync | none |
+| `FREE_SHIPPING_OVER` | free shipping from this sticker subtotal, in cents | `0`: never free |
 | `AUTOMATIC_TAX` | `true` to add sales tax with Stripe Tax | `false` |
 | `ALLOW_PROMOTION_CODES` | `true` to show a promo code box | `false` |
 
@@ -110,6 +122,7 @@ On fortabellashop.com:
 3. Check that:
    - the thank-you page appears and the cart is empty;
    - the payment shows in the Dashboard's test-mode Payments with the right items, versions, shipping and address;
+   - shipping is the flat rate below the free-shipping amount and $0 at or above it;
    - the test receipt email arrived;
    - Spanish works: switch the site to ES first and the Checkout page appears in Spanish;
    - cancelling works: Stripe's back arrow returns to the shop with the cart reopened.
@@ -121,7 +134,7 @@ On fortabellashop.com:
    ```bash
    STRIPE_SECRET_KEY=sk_live_… node tools/stripe-sync.mjs --live --apply
    ```
-3. In live mode, recreate the shipping rates, because test and live rates are separate. Put the live `shr_…` ids in `SHIPPING_RATE_IDS`.
+3. That live run also creates the live shipping rates, which have different ids from the test ones. Copy the three shipping lines it prints into `wrangler.toml` and deploy the Worker again.
 4. Replace the Worker's `STRIPE_SECRET_KEY` with a live restricted key (`rk_live_…`) that has the same three permissions.
 5. Make one real low-value purchase, then refund it from the Dashboard.
 6. When the client is ready to be found, remove `<meta name="robots" content="noindex">` from the pages.

@@ -82,6 +82,8 @@
       "cart.each": "({price} each)",
       "cart.keep": "Keep shopping",
       "cart.opening": "Opening secure checkout…",
+      "cart.shipAway": "Add {amount} more for free shipping.",
+      "cart.shipFree": "Your shipping is free.",
       "cart.error": "Checkout didn’t open. Please try again in a moment; your cart is saved.",
       "cart.errorItem": "One of these stickers can’t be bought right now. Remove it and try again, or message us on Instagram.",
       "product.version": "Choose your version",
@@ -155,6 +157,8 @@
       "cart.each": "({price} c/u)",
       "cart.keep": "Seguir comprando",
       "cart.opening": "Abriendo el pago seguro…",
+      "cart.shipAway": "Agrega {amount} más y tu envío es gratis.",
+      "cart.shipFree": "Tu envío es gratis.",
       "cart.error": "No se pudo abrir el pago. Inténtalo de nuevo en un momento; tu carrito está guardado.",
       "cart.errorItem": "Uno de estos stickers no se puede comprar por ahora. Quítalo e inténtalo de nuevo, o escríbenos por Instagram.",
       "product.version": "Elige tu versión",
@@ -479,11 +483,20 @@
         '<button class="text-btn" type="button" data-line-remove="' + k + '">' + t("cart.remove") + "</button></div></div></li>";
     }).join("");
     el.innerHTML = undo + '<ul class="cart__lines">' + rows + "</ul>" + upsell +
-      '<div class="cart__foot"><p class="cart__total"><span>' + t("cart.subtotal") + "</span><strong>" + money(cartTotal()) + "</strong></p>" +
+      '<div class="cart__foot"><p class="cart__total"><span>' + t("cart.subtotal") + "</span><strong>" + money(cartTotal()) + "</strong></p>" + shipLine() +
       '<p class="cart__note">' + (CAT.trust && CAT.trust[0] ? esc(L(CAT.trust[0])) + " · " : "") + t("cart.note") + "</p>" +
       '<p class="cart__pending" data-checkout-msg role="status"' + (checkoutMsg ? ">" + t(checkoutMsg) : " hidden>") + "</p>" +
       '<button class="btn btn--primary btn--block" type="button" data-checkout' + (checkoutBusy ? ' disabled aria-busy="true">' + t("cart.opening") : ">" + t("cart.checkout") + " " + ICON.arrow) + "</button>" +
       '<button class="btn btn--quiet btn--block" type="button" data-cart-close>' + t("cart.keep") + "</button></div>";
+  }
+  // free-shipping progress, from catalog.shipping (the Worker applies the same rule at Stripe)
+  function shipLine() {
+    var sh = CAT.shipping || {}, over = Number(sh.freeOver) || 0;
+    if (sh.flat == null || over <= 0) return "";
+    var left = Math.round((over - cartTotal()) * 100) / 100;
+    return left > 0
+      ? '<p class="cart__ship">' + esc(t("cart.shipAway", { amount: money(left) })) + "</p>"
+      : '<p class="cart__ship is-free">' + ICON.check + esc(t("cart.shipFree")) + "</p>";
   }
   function openCart() {
     var d = document.querySelector("dialog.cart");

@@ -16,7 +16,7 @@ git tag `pitch-demos` keeps them for reference only. Don't build from them.
 - **`4-flor-fuerte/`:**
   - `theme.css` sets the tokens and the whole look.
   - Redirect stubs send old `/4-flor-fuerte/*.html` links to the root pages.
-- **`shared/data/catalog.js`:** the one file to edit for stickers, EN/ES versions, packs, categories and prices. `checkoutApi` (the checkout Worker's address) goes here at launch.
+- **`shared/data/catalog.js`:** the one file to edit for stickers, EN/ES versions, packs, categories, prices and shipping amounts. `checkoutApi` (the checkout Worker's address) goes here at launch.
 - **`shared/js/store.js`:** the engine. It covers:
   - header, footer and cart dialog injection;
   - EN/ES strings;
@@ -33,7 +33,7 @@ git tag `pitch-demos` keeps them for reference only. Don't build from them.
     - `favicon-64.png`.
   - Kept as brand assets but unused: `logo-full.png`, `logo-mark-720.webp`, `logo-lockup.webp` (includes the logo's own tagline; cream grounds only) and `rose-small.webp`.
 - **`stripe/`:** the Stripe checkout. `worker.js` is a Cloudflare Worker that turns the cart into a Stripe Checkout page; `wrangler.toml` holds its settings; `README.md` is the setup, test and go-live guide.
-- **`tools/stripe-sync.mjs`:** creates and updates the Stripe products and prices from `catalog.js`. Dry run by default; `--apply` writes.
+- **`tools/stripe-sync.mjs`:** creates and updates the Stripe products, prices and shipping rates from `catalog.js`. Dry run by default; `--apply` writes.
 - **`tools/fullcap.mjs`:** full-page review captures via headless Chrome: `node tools/fullcap.mjs <url> <out.png> [w] [h]`.
 - **Design docs:** `DESIGN.md` and `.impeccable/design.json` hold the Flor Fuerte design system. `.impeccable/config.json` holds the design-checker ignores.
 
@@ -47,8 +47,9 @@ Static HTML, no build step. Preview: `python3 -m http.server 8850` from this fol
   - A product without an image falls back to the drawn SVG `art` renderer.
 - **Sample data:** prices ($4.50 per single, $15 for the Starter Pack), sizes, finishes and descriptions are placeholders. Confirm them with the client. No invented reviews, customer counts, shipping promises or press.
 - **Spanish copy:** the Spanish versions of the client's homepage copy are our translation and await the client's review.
-- **Checkout is Stripe, built but not switched on.** The cart sends `{lang, items:[{id, v, qty}]}` to the Worker, which prices each line from Stripe by lookup key (`fortabella:<id>[:<v>]`) and returns a Stripe Checkout URL. Until `checkoutApi` is set, Checkout shows the "checkout opens when the shop launches" note. Follow `stripe/README.md` to connect the client's account.
+- **Checkout is Stripe, connected in test mode but not switched on.** The cart sends `{lang, items:[{id, v, qty}]}` to the Worker, which prices each line from Stripe by lookup key (`fortabella:<id>[:<v>]`) and returns a Stripe Checkout URL. Until `checkoutApi` is set, Checkout shows the "checkout opens when the shop launches" note. Follow `stripe/README.md` to connect the client's account.
   - Prices charged come from Stripe, never the browser. After changing a price or sticker in `catalog.js`, run `tools/stripe-sync.mjs`, or the site and Stripe will disagree.
+  - Shipping is US only: a flat rate, free once the stickers reach a set amount (`shipping` in `catalog.js`). After changing it, run the sync, copy the three shipping lines it prints into `stripe/wrangler.toml` and redeploy the Worker.
   - Never put a Stripe key in the repo or in chat. The Worker's key is a Cloudflare secret, and the sync script reads it from the environment.
 - **Logo:** use it exactly as supplied (gold bevel, black outline) and never recolour it. The rose cut-out follows the same rule. The hero rose stays still, by client request.
 - **Buy colour:** rose on cream, gold on rose. "Added" is olive. See `DESIGN.md`.

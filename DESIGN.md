@@ -241,7 +241,7 @@ The cart count is a 24px badge that bumps when an item is added. It is rose on c
 ### Cart drawer
 - **Panel:** a native modal `<dialog>` docked right, min(440px, 100vw) wide and full height. It slides in over 0.42s and out over 0.22s.
 - **Lines:** an 84px art well (68px on phones) plus name, version, price and quantity stepper. Removing a line offers Undo.
-- **Foot:** a rose field holding the subtotal, a shipping-and-taxes note, a gold Checkout and a cream "Keep shopping" link. It also shows the pack upsell when it applies.
+- **Foot:** a rose field holding the subtotal, a free-shipping line ("Add $X more for free shipping.", or a check and "Your shipping is free."), a shipping-and-taxes note, a gold Checkout and a cream "Keep shopping" link. It also shows the pack upsell when it applies.
 - **Checkout:** sends the cart to Stripe (see `stripe/README.md`). While Stripe opens, the button reads "Opening secure checkout…" and is disabled. If it fails, an error note shows on rose-deep. Until `checkoutApi` is set in `catalog.js`, it shows the pending note there instead.
 - **Return:** a cancelled Stripe checkout lands on `shop.html?checkout=cancelled`, which reopens the cart. A paid one lands on `thanks.html`: a rose field with the rose, the Gloock thanks, an outline-light "Keep shopping" and an Instagram link.
 - **Storage:** the cart persists in localStorage (`fortabella:cart:flor`) and falls back to memory in private mode.

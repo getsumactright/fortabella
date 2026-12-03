@@ -10,7 +10,10 @@ routes = [{ pattern = "checkout.fortabellashop.com", custom_domain = true }]
 [vars]
 ALLOWED_ORIGINS = "https://fortabellashop.com,https://www.fortabellashop.com"
 SHIP_COUNTRIES = "US"
-# Paste the shr_… ids of the shipping rates made in the Stripe Dashboard, comma-separated.
-SHIPPING_RATE_IDS = ""
+# Shipping: tools/stripe-sync.mjs creates the rates from catalog.js and prints these three lines.
+# Test-mode and live-mode rates have different ids. FREE_SHIPPING_OVER is in cents ("0" = never free).
+SHIPPING_RATE_ID = "shr_1UiQqv2QSdPdxdb9lb4NEs3A"
+FREE_SHIPPING_RATE_ID = "shr_1UiQqv2QSdPdxdb99lQVUs7M"
+FREE_SHIPPING_OVER = "2000"
 AUTOMATIC_TAX = "false"
 ALLOW_PROMOTION_CODES = "false"

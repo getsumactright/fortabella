@@ -19,6 +19,13 @@ window.FORTABELLA = {
   // "checkout opens when the shop launches" note. Prices charged come from Stripe,
   // so after changing a price here run tools/stripe-sync.mjs (see stripe/README.md).
   checkoutApi: "",
+  // Shipping, charged on the Stripe checkout page. Amounts in dollars.
+  //   flat:     the shipping charge on every order
+  //   freeOver: orders whose sticker subtotal reaches this ship free (0 = never free)
+  // null = not decided yet: checkout then charges no shipping and the cart shows no
+  // free-shipping line. After changing these, run tools/stripe-sync.mjs --apply, copy
+  // the shipping lines it prints into stripe/wrangler.toml and redeploy the Worker.
+  shipping: { flat: 1.5, freeOver: 20 },
   instagram: "https://www.instagram.com/fortabellastickers",
 
   // Reassurance shown under the buy button and in the cart.
