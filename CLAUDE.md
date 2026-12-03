@@ -45,9 +45,9 @@ Static HTML, no build step. Preview: `python3 -m http.server 8850` from this fol
 - **Stickers are the client's real designs.** The originals are in `source/client/`, which is not in git.
   - A bilingual design is one product with `versions` (en/es). The product page has a version picker, and cart lines store the version.
   - A product without an image falls back to the drawn SVG `art` renderer.
-- **Sample data:** prices ($4.50 per single, $15 for the Starter Pack), sizes, finishes and descriptions are placeholders. Confirm them with the client. No invented reviews, customer counts, shipping promises or press.
-- **Spanish copy:** the Spanish versions of the client's homepage copy are our translation and await the client's review.
-- **Checkout is Stripe, switched on in test mode** (2026-12-02): orders use test cards and move no money until the live key goes in. See `stripe/README.md` step 7. The cart sends `{lang, items:[{id, v, qty}]}` to the Worker, which prices each line from Stripe by lookup key (`fortabella:<id>[:<v>]`) and returns a Stripe Checkout URL. Spanish checkouts use each price's Spanish-labelled twin (`…@es`, same amount) so Stripe's page shows Spanish names and descriptions. If `checkoutApi` is emptied, Checkout shows the "checkout opens when the shop launches" note instead. `stripe/README.md` covers setup, testing and going live.
+- **Prices and copy:** $4.50 per single and $15 for the Starter Pack, plus the sizes, finishes, descriptions and trust lines in `catalog.js`, were confirmed by the client for launch (2026-12-03). Change them only on the client's word. No invented reviews, customer counts, shipping promises or press.
+- **Spanish copy:** the Spanish versions of the client's homepage copy are our translation, approved by the client (2026-12-03).
+- **Checkout is Stripe, LIVE since 2026-12-03: it charges real cards.** The Worker holds a restricted live key and `wrangler.toml` the live shipping rate ids. Test changes against a test Worker, not the live one (see `stripe/README.md`). The cart sends `{lang, items:[{id, v, qty}]}` to the Worker, which prices each line from Stripe by lookup key (`fortabella:<id>[:<v>]`) and returns a Stripe Checkout URL. Spanish checkouts use each price's Spanish-labelled twin (`…@es`, same amount) so Stripe's page shows Spanish names and descriptions. If `checkoutApi` is emptied, Checkout shows the "checkout opens when the shop launches" note instead. `stripe/README.md` covers setup, testing and going live.
   - Prices charged come from Stripe, never the browser. After changing a price or sticker in `catalog.js`, run `tools/stripe-sync.mjs`, or the site and Stripe will disagree.
   - Shipping is US only: a flat rate, free once the stickers reach a set amount (`shipping` in `catalog.js`). After changing it, run the sync, copy the three shipping lines it prints into `stripe/wrangler.toml` and redeploy the Worker.
   - Never put a Stripe key in the repo or in chat. The Worker's key is a Cloudflare secret, and the sync script reads it from the environment.
@@ -58,7 +58,7 @@ Static HTML, no build step. Preview: `python3 -m http.server 8850` from this fol
 ## Deploy
 
 - **Repo:** its own git repo, `getsumactright/fortabella`. It is public and listed in the umbrella `.gitignore`.
-- **Hosting:** https://fortabellashop.com, on GitHub Pages from the `main` branch root, with the custom domain set by `CNAME`. All pages are `noindex`. Pushing to `main` redeploys in about 30 seconds.
+- **Hosting:** https://fortabellashop.com, on GitHub Pages from the `main` branch root, with the custom domain set by `CNAME`. The home, shop and product pages are indexable, with `robots.txt` and `sitemap.xml`; `thanks.html` and the `4-flor-fuerte/` redirect stubs stay `noindex`. Pushing to `main` redeploys in about 30 seconds.
 - **DNS:** Cloudflare (zone fortabellashop.com).
   - Four A records on `@` point to 185.199.108-111.153.
   - `www` is a CNAME to getsumactright.github.io.

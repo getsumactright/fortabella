@@ -108,7 +108,7 @@ Density is boutique, not marketplace. Display type is large and sections are gen
 - One filled colour means "buy": rose on light grounds, gold on rose grounds. "Added" turns olive.
 - The motto always appears in both languages, joined by the logo's gold diamond.
 - The site is fully bilingual. Every UI string lives in EN and ES in `store.js`. Bilingual sticker designs are sold as one product with EN and ES versions.
-- The stickers are the client's real designs (`shared/products/*.webp`). Prices, sizes and finishes are still placeholders until the client confirms them.
+- The stickers are the client's real designs (`shared/products/*.webp`). Prices, sizes and finishes were confirmed by the client for launch (2026-12-03).
 
 ## Colors
 
@@ -269,7 +269,7 @@ A black field (`--foot-bg: var(--ink)`) with cream text. It holds the logo mark,
 - **Do** use rose for buy on cream and gold for buy on rose, and give "added" a different fill.
 - **Do** show the motto in both languages, joined by the gold diamond.
 - **Do** add every sticker, pack, version or category in `shared/data/catalog.js`. Set `image` per version when real art arrives.
-- **Do** treat prices, sizes and finishes as placeholders until the client confirms them, and keep the cart's pending note until `checkoutApi` is set.
+- **Do** change prices, sizes and finishes only on the client's word, and keep the cart's pending note as the fallback when `checkoutApi` is empty.
 - **Do** honour `prefers-reduced-motion`. The shared rule cuts every animation and transition.
 
 ### Don't:

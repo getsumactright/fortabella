@@ -11,7 +11,7 @@ web
 - **Code:** static HTML/CSS/JS with no build step.
 - **Data:** products live in one data file (`shared/data/catalog.js`), so adding a sticker, pack, language version or category is one new entry.
 - **Cart:** client-side and saved per browser.
-- **Checkout:** Stripe Checkout, through a small Cloudflare Worker (`stripe/`) that turns the cart into a Stripe Checkout page. It is switched on and connected to the client's Stripe account in test mode, so orders take test cards and move no money until the live key goes in. If `checkoutApi` is emptied in the catalog, the cart shows a "checkout opens at launch" note instead. Setup is in `stripe/README.md`.
+- **Checkout:** Stripe Checkout, through a small Cloudflare Worker (`stripe/`) that turns the cart into a Stripe Checkout page. It is live on the client's Stripe account since 2026-12-03 and charges real cards. If `checkoutApi` is emptied in the catalog, the cart shows a "checkout opens at launch" note instead. Setup is in `stripe/README.md`.
 - **Hosting:** GitHub Pages from the `main` branch, on the custom domain fortabellashop.com.
 
 ## Users
@@ -40,12 +40,9 @@ Bilingual fitness designs with cultura, motivation and personality, because bein
 
 - **Bilingual:** a full EN/ES toggle covers the UI and product copy, with a bilingual voice in headlines. Sticker phrases stay in their own language. A bilingual design is one product with EN and ES versions, and the cart stores the version chosen.
 - **Pages:** home, shop (category filters via `?cat=`), product detail (`product.html?id=`), a cart drawer, and a thank-you page after payment.
-- **Undecided, so treat as placeholders:**
-  - prices (currently $4.50 per single and $15 for the pack);
-  - sizes and finishes;
-  - tax settings in Stripe.
+- **Prices and product details:** $4.50 per single and $15 for the Starter Pack, with the sizes, finishes and descriptions in `catalog.js`, all confirmed by the client for launch (2026-12-03). No sales tax is collected (Stripe Tax is off).
 - **Shipping:** US only, $1.50 flat, free once the stickers reach $20 (set 2026-12-02). The amounts live in `catalog.js` and the cart shows how much more is needed for free shipping.
-- **Spanish copy:** the Spanish versions of the client's homepage copy (applied 2026-12-02) were translated by us and need the client's review.
+- **Spanish copy:** the Spanish versions of the client's homepage copy (applied 2026-12-02) were translated by us and approved by the client (2026-12-03).
 
 ## Brand Commitments
 
@@ -66,7 +63,7 @@ Bilingual fitness designs with cultura, motivation and personality, because bein
   - I Love Lipstick and Lifting / Amo el Labial y Levantar Pesas
 - **Wordmark:** a wide wordmark was also supplied. It is the header logo.
 - **Copy:** the client supplied the homepage copy, applied 2026-12-02: the hero line, the "Fuerte y Fabulosa" brand story and "Motivation that sticks!".
-- **What doesn't exist:** no prices, reviews, testimonials, customer counts, shipping promises or press. Do not make them up. Any price in the build is a placeholder flagged in the data file.
+- **What doesn't exist:** no prices, reviews, testimonials, customer counts, shipping promises or press. Do not make them up. Prices come only from `catalog.js` and Stripe.
 
 ## Product Principles
 

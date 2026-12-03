@@ -9,8 +9,8 @@
   pick a version on the product page; the site's language picks the default.
   Add a category: add it to `categories`, then use its id on products.
 
-  SAMPLE DATA: prices, sizes, finishes and descriptions are placeholders.
-  Confirm every one with the client before launch. The sticker images are the client's real designs.
+  Prices, sizes, finishes and descriptions were confirmed by the client for launch
+  (2026-12-03). The sticker images are the client's real designs.
 */
 window.FORTABELLA = {
   currency: "USD",
@@ -29,7 +29,7 @@ window.FORTABELLA = {
   instagram: "https://www.instagram.com/fortabellastickers",
 
   // Reassurance shown under the buy button and in the cart.
-  // SAMPLE TEXT: confirm shipping method, materials and wording with the client before launch.
+  // Confirmed by the client for launch (2026-12-03).
   trust: [
     { en: "Ships in a padded envelope", es: "Se envía en sobre acolchado" },
     { en: "Waterproof vinyl, made for your water bottle", es: "Vinil a prueba de agua, hecho para tu botella" },

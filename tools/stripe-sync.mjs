@@ -43,6 +43,10 @@ if (LIVE && !LIVE_OK) {
   console.error("That is a live key. Re-run with --live when you mean to change the live store.");
   process.exit(1);
 }
+if (!LIVE && LIVE_OK) {
+  console.error("--live was given, but that is a test key (sk_test_ / rk_test_). Use the live secret key from the Dashboard in live mode.");
+  process.exit(1);
+}
 
 // read the catalog the same way the browser does
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

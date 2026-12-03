@@ -11,9 +11,9 @@ routes = [{ pattern = "checkout.fortabellashop.com", custom_domain = true }]
 ALLOWED_ORIGINS = "https://fortabellashop.com,https://www.fortabellashop.com"
 SHIP_COUNTRIES = "US"
 # Shipping: tools/stripe-sync.mjs creates the rates from catalog.js and prints these three lines.
-# Test-mode and live-mode rates have different ids. FREE_SHIPPING_OVER is in cents ("0" = never free).
-SHIPPING_RATE_ID = "shr_1UiQqv2QSdPdxdb9lb4NEs3A"
-FREE_SHIPPING_RATE_ID = "shr_1UiQqv2QSdPdxdb99lQVUs7M"
+# These are the LIVE-mode rates (2026-12-03); test-mode rates have different ids. FREE_SHIPPING_OVER is in cents ("0" = never free).
+SHIPPING_RATE_ID = "shr_1Uic1RCvm9TC726SYOrnosxq"
+FREE_SHIPPING_RATE_ID = "shr_1Uic1RCvm9TC726SrurdXkRk"
 FREE_SHIPPING_OVER = "2000"
 AUTOMATIC_TAX = "false"
 ALLOW_PROMOTION_CODES = "false"
