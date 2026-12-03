@@ -11,3 +11,8 @@
 # client originals (large; the web-sized copies ship in shared/)
 source/client/
 .impeccable/live/
+
+# Cloudflare Worker local state and local secrets (never commit keys)
+.wrangler/
+.dev.vars
+stripe/node_modules/

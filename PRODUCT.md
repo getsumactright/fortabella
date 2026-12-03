@@ -11,7 +11,7 @@ web
 - **Code:** static HTML/CSS/JS with no build step.
 - **Data:** products live in one data file (`shared/data/catalog.js`), so adding a sticker, pack, language version or category is one new entry.
 - **Cart:** client-side and saved per browser.
-- **Checkout:** a hand-off point. It shows a "checkout opens at launch" note until `checkoutUrl` is set. The provider is still undecided (Stripe Payment Links, Shopify Buy Button or Snipcart).
+- **Checkout:** Stripe Checkout, through a small Cloudflare Worker (`stripe/`) that turns the cart into a Stripe Checkout page. It is built but not yet connected to the client's Stripe account. Until `checkoutApi` is set in the catalog, the cart shows a "checkout opens at launch" note. Setup is in `stripe/README.md`.
 - **Hosting:** GitHub Pages from the `main` branch, on the custom domain fortabellashop.com.
 
 ## Users
@@ -39,11 +39,11 @@ Bilingual fitness designs with cultura, motivation and personality, because bein
 ## Capabilities and Constraints
 
 - **Bilingual:** a full EN/ES toggle covers the UI and product copy, with a bilingual voice in headlines. Sticker phrases stay in their own language. A bilingual design is one product with EN and ES versions, and the cart stores the version chosen.
-- **Pages:** home, shop (category filters via `?cat=`), product detail (`product.html?id=`), and a cart drawer.
+- **Pages:** home, shop (category filters via `?cat=`), product detail (`product.html?id=`), a cart drawer, and a thank-you page after payment.
 - **Undecided, so treat as placeholders:**
   - prices (currently $4.50 per single and $15 for the pack);
   - sizes, finishes and shipping rates;
-  - the checkout provider.
+  - shipping rates and tax settings in Stripe.
 - **Spanish copy:** the Spanish versions of the client's homepage copy (applied 2026-12-02) were translated by us and need the client's review.
 
 ## Brand Commitments

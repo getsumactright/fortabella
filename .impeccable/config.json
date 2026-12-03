@@ -7,10 +7,11 @@
         "rule": "cramped-padding",
         "value": "*",
         "files": [
-          "index.html"
+          "index.html",
+          "thanks.html"
         ],
         "createdAt": "2026-11-25T16:55:41.120Z",
-        "reason": "Claude, verified in 1440/768/390 renders: flagged full-bleed sections and panels inset their text through .wrap or own padding from the external stylesheet; static scan cannot see it; Flor home moved to the site root 2026-12-02"
+        "reason": "Claude, verified in 1440/768/390 renders: flagged full-bleed sections and panels inset their text through .wrap or own padding from the external stylesheet; static scan cannot see it; Flor home moved to the site root 2026-12-02; thanks.html (2026-12-02) uses the same .wrap inset on its rose field, checked at 375px"
       },
       {
         "rule": "cream-palette",
@@ -18,10 +19,11 @@
         "files": [
           "index.html",
           "shop.html",
-          "product.html"
+          "product.html",
+          "thanks.html"
         ],
         "createdAt": "2026-11-25T16:55:41.165Z",
-        "reason": "Claude: cream is the Fortabella logo's own letter colour, used as tattoo-flash paper (Flash Sheet) and page ground (Flor Fuerte); files moved to the site root 2026-12-02"
+        "reason": "Claude: cream is the Fortabella logo's own letter colour and Flor Fuerte's page ground (DESIGN.md: ground #fff3e6); applies to all four root pages"
       },
       {
         "rule": "design-system-font",

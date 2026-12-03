@@ -1,0 +1,16 @@
+# Fortabella checkout Worker. Deploy from this folder: npx wrangler deploy
+# The Stripe key is a secret and is never written here: npx wrangler secret put STRIPE_SECRET_KEY
+name = "fortabella-checkout"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Serve it at checkout.fortabellashop.com (Cloudflare creates the DNS record).
+routes = [{ pattern = "checkout.fortabellashop.com", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGINS = "https://fortabellashop.com,https://www.fortabellashop.com"
+SHIP_COUNTRIES = "US"
+# Paste the shr_… ids of the shipping rates made in the Stripe Dashboard, comma-separated.
+SHIPPING_RATE_IDS = ""
+AUTOMATIC_TAX = "false"
+ALLOW_PROMOTION_CODES = "false"

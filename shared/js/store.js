@@ -81,6 +81,9 @@
       "cart.upsellLink": "See the pack",
       "cart.each": "({price} each)",
       "cart.keep": "Keep shopping",
+      "cart.opening": "Opening secure checkout…",
+      "cart.error": "Checkout didn’t open. Please try again in a moment; your cart is saved.",
+      "cart.errorItem": "One of these stickers can’t be bought right now. Remove it and try again, or message us on Instagram.",
       "product.version": "Choose your version",
       "ver.en": "English version",
       "ver.es": "Spanish version",
@@ -151,6 +154,9 @@
       "cart.upsellLink": "Ver el paquete",
       "cart.each": "({price} c/u)",
       "cart.keep": "Seguir comprando",
+      "cart.opening": "Abriendo el pago seguro…",
+      "cart.error": "No se pudo abrir el pago. Inténtalo de nuevo en un momento; tu carrito está guardado.",
+      "cart.errorItem": "Uno de estos stickers no se puede comprar por ahora. Quítalo e inténtalo de nuevo, o escríbenos por Instagram.",
       "product.version": "Elige tu versión",
       "ver.en": "Versión en inglés",
       "ver.es": "Versión en español",
@@ -364,7 +370,7 @@
       el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
     });
   }
-  var lastRemoved = null, checkoutTried = false;
+  var lastRemoved = null, checkoutMsg = "", checkoutBusy = false;
   function setQty(k, qty) {
     var idx = -1;
     cart.forEach(function (x, i) { if (keyOf(x) === k) idx = i; });
@@ -475,8 +481,8 @@
     el.innerHTML = undo + '<ul class="cart__lines">' + rows + "</ul>" + upsell +
       '<div class="cart__foot"><p class="cart__total"><span>' + t("cart.subtotal") + "</span><strong>" + money(cartTotal()) + "</strong></p>" +
       '<p class="cart__note">' + (CAT.trust && CAT.trust[0] ? esc(L(CAT.trust[0])) + " · " : "") + t("cart.note") + "</p>" +
-      '<p class="cart__pending" data-checkout-msg role="status"' + (checkoutTried ? "" : " hidden") + ">" + t("cart.pending") + "</p>" +
-      '<button class="btn btn--primary btn--block" type="button" data-checkout>' + t("cart.checkout") + " " + ICON.arrow + "</button>" +
+      '<p class="cart__pending" data-checkout-msg role="status"' + (checkoutMsg ? ">" + t(checkoutMsg) : " hidden>") + "</p>" +
+      '<button class="btn btn--primary btn--block" type="button" data-checkout' + (checkoutBusy ? ' disabled aria-busy="true">' + t("cart.opening") : ">" + t("cart.checkout") + " " + ICON.arrow) + "</button>" +
       '<button class="btn btn--quiet btn--block" type="button" data-cart-close>' + t("cart.keep") + "</button></div>";
   }
   function openCart() {
@@ -697,6 +703,43 @@
     if (btn) btn.focus();
   }
 
+  /* ---------- checkout (Stripe, through stripe/worker.js) ---------- */
+  function startCheckout() {
+    if (checkoutBusy || !cart.length) return;
+    if (!CAT.checkoutApi) { checkoutMsg = "cart.pending"; renderCart(); return; }
+    checkoutBusy = true; checkoutMsg = ""; renderCart();
+    var done = false;
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+    fetch(CAT.checkoutApi, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang: lang, items: cart.map(function (it) { return { id: it.id, v: it.v || "", qty: it.qty }; }) }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) { return { ok: r.ok, data: data }; });
+    }).then(function (res) {
+      if (res.ok && res.data.url && /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(res.data.url)) { done = true; location.href = res.data.url; return; }
+      throw res.data.error === "unknown_item" ? "cart.errorItem" : "cart.error";
+    }).catch(function (key) {
+      checkoutMsg = typeof key === "string" && key.indexOf("cart.") === 0 ? key : "cart.error";
+    }).then(function () {
+      clearTimeout(timer);
+      if (done) return; // leaving for Stripe; keep the button busy
+      checkoutBusy = false; renderCart(); announce(t(checkoutMsg));
+      var b = document.querySelector("[data-checkout]"); if (b) b.focus();
+    });
+  }
+  // back from Stripe: a paid order empties the cart; a cancelled one reopens it
+  if (PAGE === "thanks" && qs("session_id")) { cart = []; write(CART_KEY, "[]"); }
+  // the back button from Stripe can restore this page from cache with the button still busy
+  window.addEventListener("pageshow", function (e) { if (e.persisted && checkoutBusy) { checkoutBusy = false; renderCart(); } });
+  function checkoutReturn() {
+    if (qs("checkout") !== "cancelled") return;
+    history.replaceState(null, "", location.pathname + location.search.replace(/[?&]checkout=cancelled/, "").replace(/^&/, "?") + location.hash);
+    if (cart.length) openCart();
+  }
+
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
     var el;
@@ -728,11 +771,7 @@
     }
     if ((el = e.target.closest("[data-line-remove]"))) { setQty(el.getAttribute("data-line-remove"), 0); focusAfter("[data-undo]", "[data-cart-close]"); return; }
     if (e.target.closest("[data-undo]")) { undoRemove(); focusAfter(".cart-line__name", "[data-cart-close]"); return; }
-    if (e.target.closest("[data-checkout]")) {
-      if (CAT.checkoutUrl) { location.href = CAT.checkoutUrl; return; }
-      checkoutTried = true;
-      var m = document.querySelector("[data-checkout-msg]"); if (m) m.hidden = false; return;
-    }
+    if (e.target.closest("[data-checkout]")) { startCheckout(); return; }
     if (e.target.closest("[data-lang-toggle]")) { setLang(lang === "en" ? "es" : "en"); return; }
     if ((el = e.target.closest("[data-cat-btn]"))) {
       shopCat = el.getAttribute("data-cat-btn");
@@ -791,5 +830,6 @@
   }
 
   renderAll();
+  checkoutReturn();
   window.Fortabella = { art: art, byId: byId, t: t, lang: function () { return lang; }, money: money };
 })();

@@ -2,20 +2,23 @@
   Fortabella catalog — the one file to edit when the shop grows.
 
   Add a sticker: copy one product block, give it a new unique `id`, put its
-  image in shared/products/, and it appears on every demo (shop grid,
-  filters, product page, cart).
+  image in shared/products/, and it appears everywhere (shop grid,
+  filters, product page, cart). Then run tools/stripe-sync.mjs so Stripe
+  can sell it (see stripe/README.md).
   Bilingual designs: list both under `versions` (id "en" / "es"). Shoppers
   pick a version on the product page; the site's language picks the default.
   Add a category: add it to `categories`, then use its id on products.
 
-  SAMPLE DATA: prices, sizes, finishes and descriptions are placeholders so
-  the demos can be judged at full density. Confirm every one with the client
-  before launch. The sticker images are the client's real designs.
+  SAMPLE DATA: prices, sizes, finishes and descriptions are placeholders.
+  Confirm every one with the client before launch. The sticker images are the client's real designs.
 */
 window.FORTABELLA = {
   currency: "USD",
-  // Paste a Stripe Payment Link, Shopify checkout or Snipcart URL here at launch.
-  checkoutUrl: "",
+  // Stripe checkout: the address of the checkout Worker (stripe/worker.js), e.g.
+  // "https://checkout.fortabellashop.com/checkout". Empty = the cart shows the
+  // "checkout opens when the shop launches" note. Prices charged come from Stripe,
+  // so after changing a price here run tools/stripe-sync.mjs (see stripe/README.md).
+  checkoutApi: "",
   instagram: "https://www.instagram.com/fortabellastickers",
 
   // Reassurance shown under the buy button and in the cart.

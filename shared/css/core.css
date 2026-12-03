@@ -348,3 +348,6 @@ img.sticker { object-fit: contain; filter: none; }
 }
 .crumbs ol { align-items: center; }
 .crumbs li { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* checkout button while Stripe opens */
+.btn[aria-busy="true"] { cursor: progress; opacity: 0.85; transform: none; }

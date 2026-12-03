@@ -272,3 +272,20 @@ dialog.cart .cart__pending { background: var(--rose-deep); color: var(--ground);
 }
 .grid--shop .p-card[data-cat="packs"] .p-card__seg, .grid--shop .p-card[data-cat="packs"] .p-card__add { justify-self: start; width: auto; }
 .grid--shop .p-card[data-cat="packs"] .p-card__add { min-width: 200px; }
+
+/* ---------- thank-you page (after Stripe checkout): the order ends on the rose field ---------- */
+.thanks { background: var(--rose); color: var(--ground); min-height: calc(100svh - var(--head-h)); display: flex; align-items: center; padding: clamp(48px, 7vw, 112px) 0; --focus: var(--gold); --hover-tint: rgba(255, 243, 230, 0.12); }
+.thanks__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.thanks__title { font-size: clamp(40px, 4.8vw, 74px); line-height: 1.02; max-width: 13ch; }
+.thanks__text { margin-top: 18px; display: grid; gap: 12px; max-width: 44ch; font-size: clamp(17px, 1.35vw, 19px); color: #ffe3dc; }
+.thanks__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.thanks__actions .btn { min-height: 56px; padding: 0 32px; }
+.thanks__rose { width: min(430px, 100%); height: auto; justify-self: center; }
+@media (max-width: 1000px) {
+  .thanks__grid { grid-template-columns: 1fr; }
+  .thanks__rose { order: -1; width: min(260px, 60vw); }
+}
+@media (max-width: 560px) {
+  .thanks { min-height: 0; }
+  .thanks__title { font-size: 34px; }
+}

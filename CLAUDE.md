@@ -12,11 +12,11 @@ git tag `pitch-demos` keeps them for reference only. Don't build from them.
 
 ## Layout
 
-- **Pages (the live site):** `index.html` (home), `shop.html` (filters, `?cat=`) and `product.html?id=<id>`.
+- **Pages (the live site):** `index.html` (home), `shop.html` (filters, `?cat=`), `product.html?id=<id>` and `thanks.html` (where Stripe returns paid orders; it empties the cart).
 - **`4-flor-fuerte/`:**
   - `theme.css` sets the tokens and the whole look.
   - Redirect stubs send old `/4-flor-fuerte/*.html` links to the root pages.
-- **`shared/data/catalog.js`:** the one file to edit for stickers, EN/ES versions, packs, categories and prices. `checkoutUrl` goes here at launch.
+- **`shared/data/catalog.js`:** the one file to edit for stickers, EN/ES versions, packs, categories and prices. `checkoutApi` (the checkout Worker's address) goes here at launch.
 - **`shared/js/store.js`:** the engine. It covers:
   - header, footer and cart dialog injection;
   - EN/ES strings;
@@ -32,6 +32,8 @@ git tag `pitch-demos` keeps them for reference only. Don't build from them.
     - `rose.webp`: the logo's rose with the black backing keyed out. It sits in the hero and, faintly, behind the product image.
     - `favicon-64.png`.
   - Kept as brand assets but unused: `logo-full.png`, `logo-mark-720.webp`, `logo-lockup.webp` (includes the logo's own tagline; cream grounds only) and `rose-small.webp`.
+- **`stripe/`:** the Stripe checkout. `worker.js` is a Cloudflare Worker that turns the cart into a Stripe Checkout page; `wrangler.toml` holds its settings; `README.md` is the setup, test and go-live guide.
+- **`tools/stripe-sync.mjs`:** creates and updates the Stripe products and prices from `catalog.js`. Dry run by default; `--apply` writes.
 - **`tools/fullcap.mjs`:** full-page review captures via headless Chrome: `node tools/fullcap.mjs <url> <out.png> [w] [h]`.
 - **Design docs:** `DESIGN.md` and `.impeccable/design.json` hold the Flor Fuerte design system. `.impeccable/config.json` holds the design-checker ignores.
 
@@ -45,7 +47,9 @@ Static HTML, no build step. Preview: `python3 -m http.server 8850` from this fol
   - A product without an image falls back to the drawn SVG `art` renderer.
 - **Sample data:** prices ($4.50 per single, $15 for the Starter Pack), sizes, finishes and descriptions are placeholders. Confirm them with the client. No invented reviews, customer counts, shipping promises or press.
 - **Spanish copy:** the Spanish versions of the client's homepage copy are our translation and await the client's review.
-- **Checkout is not wired.** Until `checkoutUrl` is set, the cart's Checkout button shows the "checkout opens when the shop launches" note.
+- **Checkout is Stripe, built but not switched on.** The cart sends `{lang, items:[{id, v, qty}]}` to the Worker, which prices each line from Stripe by lookup key (`fortabella:<id>[:<v>]`) and returns a Stripe Checkout URL. Until `checkoutApi` is set, Checkout shows the "checkout opens when the shop launches" note. Follow `stripe/README.md` to connect the client's account.
+  - Prices charged come from Stripe, never the browser. After changing a price or sticker in `catalog.js`, run `tools/stripe-sync.mjs`, or the site and Stripe will disagree.
+  - Never put a Stripe key in the repo or in chat. The Worker's key is a Cloudflare secret, and the sync script reads it from the environment.
 - **Logo:** use it exactly as supplied (gold bevel, black outline) and never recolour it. The rose cut-out follows the same rule. The hero rose stays still, by client request.
 - **Buy colour:** rose on cream, gold on rose. "Added" is olive. See `DESIGN.md`.
 - **Sticker-art fonts:** Montserrat and UnifrakturMaguntia are loaded only for the fallback sticker art. Montserrat matches the logo tagline; UnifrakturMaguntia stands in for the logo's Old English lettering. Neither is a UI font, and both are allowed in the design checker.
@@ -59,5 +63,5 @@ Static HTML, no build step. Preview: `python3 -m http.server 8850` from this fol
   - `www` is a CNAME to getsumactright.github.io.
   - All records are **DNS only** (grey cloud) so GitHub can issue and renew the HTTPS certificate.
 - **Image paths:** product images in `catalog.js` are written `../shared/...`. `store.js` resolves them against its own folder, so pages at any depth work.
-- **Asset versions:** all three root pages load `theme.css`, `core.css`, `catalog.js` and `store.js` with one shared `?v=` query. Bump it on every page whenever any of those files changes.
+- **Asset versions:** all four root pages load `theme.css`, `core.css`, `catalog.js` and `store.js` with one shared `?v=` query. Bump it on every page whenever any of those files changes.
 - **Not in git:** `source/client/` (client originals), `.taste-skill/`, `.impeccable/review/` and other local tool output.

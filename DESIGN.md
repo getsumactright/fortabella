@@ -98,7 +98,7 @@ The shop is one system:
 - **Structure:** `shared/css/core.css`.
 - **Behaviour and strings:** `shared/js/store.js`, which renders the header, grids, shop, product page, cart drawer and footer in EN and ES.
 - **Data:** `shared/data/catalog.js`.
-- **Look:** `4-flor-fuerte/theme.css` sets the tokens and every Flor-specific rule. The three root pages (`index.html`, `shop.html`, `product.html`) load it.
+- **Look:** `4-flor-fuerte/theme.css` sets the tokens and every Flor-specific rule. The four root pages (`index.html`, `shop.html`, `product.html`, `thanks.html`) load it.
 
 Density is boutique, not marketplace. Display type is large and sections are generous, roughly 80px to 170px of vertical padding. Grids are four-up on desktop and two-up on phones. The primary visitor arrives from Instagram on a phone, so every interactive target is at least 44px tall.
 
@@ -242,7 +242,8 @@ The cart count is a 24px badge that bumps when an item is added. It is rose on c
 - **Panel:** a native modal `<dialog>` docked right, min(440px, 100vw) wide and full height. It slides in over 0.42s and out over 0.22s.
 - **Lines:** an 84px art well (68px on phones) plus name, version, price and quantity stepper. Removing a line offers Undo.
 - **Foot:** a rose field holding the subtotal, a shipping-and-taxes note, a gold Checkout and a cream "Keep shopping" link. It also shows the pack upsell when it applies.
-- **Checkout:** until `checkoutUrl` is set in `catalog.js`, it shows the pending note on rose-deep.
+- **Checkout:** sends the cart to Stripe (see `stripe/README.md`). While Stripe opens, the button reads "Opening secure checkout…" and is disabled. If it fails, an error note shows on rose-deep. Until `checkoutApi` is set in `catalog.js`, it shows the pending note there instead.
+- **Return:** a cancelled Stripe checkout lands on `shop.html?checkout=cancelled`, which reopens the cart. A paid one lands on `thanks.html`: a rose field with the rose, the Gloock thanks, an outline-light "Keep shopping" and an Instagram link.
 - **Storage:** the cart persists in localStorage (`fortabella:cart:flor`) and falls back to memory in private mode.
 
 ### Quantity stepper
@@ -268,7 +269,7 @@ A black field (`--foot-bg: var(--ink)`) with cream text. It holds the logo mark,
 - **Do** use rose for buy on cream and gold for buy on rose, and give "added" a different fill.
 - **Do** show the motto in both languages, joined by the gold diamond.
 - **Do** add every sticker, pack, version or category in `shared/data/catalog.js`. Set `image` per version when real art arrives.
-- **Do** treat prices, sizes and finishes as placeholders until the client confirms them, and keep the cart's pending note until `checkoutUrl` is set.
+- **Do** treat prices, sizes and finishes as placeholders until the client confirms them, and keep the cart's pending note until `checkoutApi` is set.
 - **Do** honour `prefers-reduced-motion`. The shared rule cuts every animation and transition.
 
 ### Don't:
