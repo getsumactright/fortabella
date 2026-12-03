@@ -8,42 +8,64 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS. Products live in a single data file so adding a sticker is one new entry. Client-side cart (persisted per browser); checkout is a hand-off point to be wired later to Stripe Payment Links, Shopify Buy Button, or Snipcart. Hosting target: any static host (Netlify / Vercel).
+- **Code:** static HTML/CSS/JS with no build step.
+- **Data:** products live in one data file (`shared/data/catalog.js`), so adding a sticker, pack, language version or category is one new entry.
+- **Cart:** client-side and saved per browser.
+- **Checkout:** a hand-off point. It shows a "checkout opens at launch" note until `checkoutUrl` is set. The provider is still undecided (Stripe Payment Links, Shopify Buy Button or Snipcart).
+- **Hosting:** GitHub Pages from the `main` branch, on the custom domain fortabellashop.com.
 
 ## Users
 
-Women who train (gym, lifting, running, classes) and who live in both English and Spanish. They buy stickers to decorate water bottles, laptops, planners, gym gear and journals, as gifts for gym friends, or as a small reward for themselves. They arrive mostly from Instagram on a phone.
+Women who train (gym, lifting, running, classes) and who live in both English and Spanish. They buy stickers to decorate water bottles, lifting belts, laptops, planners, gym mirrors and journals, as gifts for gym friends, or as a small reward for themselves. They arrive mostly from Instagram on a phone.
 
 ## Product Purpose
 
-Fortabella is a Latina-owned, bilingual sticker company for women who love fitness. The shop sells inspiring stickers that pair strength with beauty. Success: a visitor from Instagram finds a sticker that sounds like her, in her language(s), and checks out in a few taps.
+Fortabella is a Latina-owned, bilingual sticker company for women who love fitness. The shop sells motivational stickers that pair strength with beauty and cultura. Success: a visitor from Instagram finds a sticker that sounds like her, in her language, and checks out in a few taps.
 
 ## Positioning
 
-Stickers that speak both of her languages and treat strength as a form of beauty. Motto: "Strength is beauty! / La Fortaleza es belleza!"
+Bilingual fitness designs with cultura, motivation and personality, because being fuerte and fabulosa go hand in hand. The name fuses two Spanish words, Fortaleza and Belleza. Motto: "Strength is beauty / La fortaleza es belleza".
 
 ## Operating Context
 
-Starting out with a small launch catalog. The site must scale from a handful of stickers to collections, packs, bundles and categories without a redesign. Instagram: @fortabellastickers. Domain: fortabellashop.com (not live yet).
+- **Stage:** a small launch catalog of four single stickers and a four-sticker Starter Pack.
+  - Three singles come in English and Spanish versions; Cafecito y Kettlebells has one version.
+  - Categories: Gym & glam, Coffee & companions, Packs.
+- **Growth:** the site must scale to more collections, packs, bundles and categories without a redesign.
+- **Live site:** https://fortabellashop.com. Every page is still `noindex`, so it is kept out of search until launch.
+- **Instagram:** @fortabellastickers.
+- **Design direction:** Flor Fuerte, chosen by the client on 2026-11-30 and described in `DESIGN.md`. It is the only direction on the site. The earlier pitch directions were retired on 2026-12-02 and are preserved at the git tag `pitch-demos`.
 
 ## Capabilities and Constraints
 
-- Bilingual: full EN/ES toggle for UI and product copy, plus bilingual voice in headlines and taglines. Sticker phrases stay in their original language.
-- Catalog, product detail, cart. Checkout provider undecided.
-- Undecided: prices, shipping rates, checkout provider, product names.
+- **Bilingual:** a full EN/ES toggle covers the UI and product copy, with a bilingual voice in headlines. Sticker phrases stay in their own language. A bilingual design is one product with EN and ES versions, and the cart stores the version chosen.
+- **Pages:** home, shop (category filters via `?cat=`), product detail (`product.html?id=`), and a cart drawer.
+- **Undecided, so treat as placeholders:**
+  - prices (currently $4.50 per single and $15 for the pack);
+  - sizes, finishes and shipping rates;
+  - the checkout provider.
+- **Spanish copy:** the Spanish versions of the client's homepage copy (applied 2026-12-02) were translated by us and need the client's review.
 
 ## Brand Commitments
 
-- Name: Fortabella. Latina-owned. Bilingual.
-- Motto: "Strength is beauty! / La Fortaleza es belleza!"
-- Voice: empowering, warm, feminine, fitness-positive.
-- Logo (supplied 2026-11-25, `Logo_transparent.tiff`): Old English blackletter "Fortabella" in cream with a gilded gold bevel and black outline, crimson wild roses with gold centres, olive leaves and gold filigree; tagline "STRENGTH IS BEAUTY ◆ LA FORTALEZA ES BELLEZA" in bold geometric caps with a gold diamond. Every demo is built around it.
-- Client direction (2026-11-25): clean, minimal, elegant and very feminine; simple navigation for picking stickers; expandable as the catalog grows.
+- **Identity:** the name is Fortabella. The brand is Latina-owned and bilingual.
+- **Motto:** "Strength is beauty / La fortaleza es belleza". It always appears in both languages, joined by the logo's gold diamond.
+- **Voice:** empowering, warm, feminine, fitness-positive, with Spanish woven in naturally ("fuerte y fabulosa", "cultura", "Mija").
+- **Logo** (supplied 2026-11-25 as `Logo_transparent.tiff`): Old English blackletter "Fortabella" in cream with a gilded gold bevel and black outline, crimson wild roses with gold centres, olive leaves and gold filigree. The tagline "STRENGTH IS BEAUTY ◆ LA FORTALEZA ES BELLEZA" is set in bold geometric caps with a gold diamond.
+  - Use it as supplied and never recolour it.
+  - Flor Fuerte enlarges the logo's own rose as the site's motif.
+- **Client brief** (2026-11-25): clean, minimal, elegant and very feminine; simple navigation for picking stickers; able to grow with the catalog.
 
 ## Evidence on Hand
 
-- Real sticker designs supplied 2026-11-25 (Lifting and Lashes / Pesas y Pestañas, Cafecito y Kettlebells, I Love Pets and Heavy Sets / Patitas y Pesas, I Love Lipstick and Lifting / Amo el Labial y Levantar Pesas, plus a wide wordmark); all are in the demos.
-- No prices, reviews, testimonials, customer counts or press exist. Do not fabricate them; any price in the build is a placeholder flagged in the data file.
+- **Sticker designs:** supplied 2026-11-25 and all live on the site:
+  - Lifting and Lashes / Pesas y Pestañas
+  - Cafecito y Kettlebells
+  - I Love Pets and Heavy Sets / Patitas y Pesas
+  - I Love Lipstick and Lifting / Amo el Labial y Levantar Pesas
+- **Unused art:** a wide wordmark was also supplied and is not used.
+- **Copy:** the client supplied the homepage copy, applied 2026-12-02: the hero line, the "Fuerte y Fabulosa" brand story and "Motivation that sticks!".
+- **What doesn't exist:** no prices, reviews, testimonials, customer counts, shipping promises or press. Do not make them up. Any price in the build is a placeholder flagged in the data file.
 
 ## Product Principles
 
