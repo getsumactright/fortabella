@@ -18,7 +18,7 @@ window.FORTABELLA = {
   // "https://checkout.fortabellashop.com/checkout". Empty = the cart shows the
   // "checkout opens when the shop launches" note. Prices charged come from Stripe,
   // so after changing a price here run tools/stripe-sync.mjs (see stripe/README.md).
-  checkoutApi: "",
+  checkoutApi: "https://checkout.fortabellashop.com/checkout",
   // Shipping, charged on the Stripe checkout page. Amounts in dollars.
   //   flat:     the shipping charge on every order
   //   freeOver: orders whose sticker subtotal reaches this ship free (0 = never free)

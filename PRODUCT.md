@@ -11,7 +11,7 @@ web
 - **Code:** static HTML/CSS/JS with no build step.
 - **Data:** products live in one data file (`shared/data/catalog.js`), so adding a sticker, pack, language version or category is one new entry.
 - **Cart:** client-side and saved per browser.
-- **Checkout:** Stripe Checkout, through a small Cloudflare Worker (`stripe/`) that turns the cart into a Stripe Checkout page. It is connected to the client's Stripe account in test mode but not yet switched on for shoppers. Until `checkoutApi` is set in the catalog, the cart shows a "checkout opens at launch" note. Setup is in `stripe/README.md`.
+- **Checkout:** Stripe Checkout, through a small Cloudflare Worker (`stripe/`) that turns the cart into a Stripe Checkout page. It is switched on and connected to the client's Stripe account in test mode, so orders take test cards and move no money until the live key goes in. If `checkoutApi` is emptied in the catalog, the cart shows a "checkout opens at launch" note instead. Setup is in `stripe/README.md`.
 - **Hosting:** GitHub Pages from the `main` branch, on the custom domain fortabellashop.com.
 
 ## Users
