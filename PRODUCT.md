@@ -63,7 +63,7 @@ Bilingual fitness designs with cultura, motivation and personality, because bein
   - Cafecito y Kettlebells
   - I Love Pets and Heavy Sets / Patitas y Pesas
   - I Love Lipstick and Lifting / Amo el Labial y Levantar Pesas
-- **Unused art:** a wide wordmark was also supplied and is not used.
+- **Wordmark:** a wide wordmark was also supplied. It is the header logo.
 - **Copy:** the client supplied the homepage copy, applied 2026-12-02: the hero line, the "Fuerte y Fabulosa" brand story and "Motivation that sticks!".
 - **What doesn't exist:** no prices, reviews, testimonials, customer counts, shipping promises or press. Do not make them up. Any price in the build is a placeholder flagged in the data file.
 

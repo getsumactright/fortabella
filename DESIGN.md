@@ -255,7 +255,9 @@ A black field (`--foot-bg: var(--ink)`) with cream text. It holds the logo mark,
 `store.js` renders the motto as English, the gold diamond (a 0.55em square rotated 45deg in `--gold`), then Spanish, each with its `lang` attribute.
 
 ### Logo
-- **Mark without tagline** (`logo-mark.webp`, with `logo-mark-720.webp` in the header): used everywhere. The motto is set as live text so it reads on rose and black.
+- **Header wordmark** (`wordmark-720.webp`, from the client's wide wordmark): the lettering on a band of roses and gold scrollwork, in the sticky header.
+- **Mark without tagline** (`logo-mark.webp`): the hero and the footer. The motto is set as live text so it reads on rose and black.
+- **Unused, kept as brand assets:** `logo-full.png` and `logo-mark-720.webp`.
 - **Lockup with its own tagline** (`logo-lockup.webp`): currently unused. If it is ever used, it goes on cream only.
 - **Rose cut-out** (`rose.webp`): the hero and the product well. `rose-small.webp` is currently unused.
 

@@ -1,38 +1,63 @@
 # Fortabella
 
 Latina-owned, bilingual (EN/ES) sticker shop for women who love fitness. Motto: "Strength is
-beauty / La fortaleza es belleza". Instagram @fortabellastickers; live at
-https://fortabellashop.com. Stage: **the site is Flor Fuerte only** (client's pick 2026-11-30); it
-has been through two /impeccable critique + fix rounds (reports in `.impeccable/critique/`). The
-other three pitch directions and their hub were removed 2026-12-02; restore any of them from the
-git tag `pitch-demos`. Product brief: `PRODUCT.md`; design system: `DESIGN.md`.
+beauty / La fortaleza es belleza". Instagram @fortabellastickers. Live at
+https://fortabellashop.com.
+
+The site is one design, **Flor Fuerte**: the logo's own crimson rose on fields of rose, with
+Gloock headings and Figtree text. It is the client's pick (2026-11-30) and has been through two
+/impeccable critique-and-fix rounds (reports in `.impeccable/critique/`). Product brief:
+`PRODUCT.md`. Design system: `DESIGN.md`. The earlier pitch designs are gone from the site; the
+git tag `pitch-demos` keeps them for reference only. Don't build from them.
 
 ## Layout
 
-- `index.html` (home), `shop.html` (filters, `?cat=`), `product.html?id=<id>` — **the live site, Flor Fuerte**
-- `4-flor-fuerte/` — `theme.css` for those pages (crimson fields, the logo's own rose held still behind the hero sticker; Gloock + Figtree), plus redirect stubs so old `/4-flor-fuerte/*.html` links land on the root pages
-- `shared/data/catalog.js` — **the one file to edit to add stickers, categories, prices**; `checkoutUrl` goes here at launch
-- `shared/js/store.js` — engine: header/footer/cart dialog injection, EN/ES strings, grids, shop, product page, cart (localStorage key `fortabella:cart:flor`, from `data-demo="flor"`), sticker SVG renderer
-- `shared/css/core.css` — structure; `4-flor-fuerte/theme.css` sets the tokens and the look
-- `shared/brand/` — `logo-full.png` (from the client's `Logo_transparent.tiff`), `logo-mark.webp` (no tagline; tagline is set as live text so it reads on dark grounds), `logo-mark-720.webp` (nav), `favicon-64.png`
-- `tools/fullcap.mjs` — full-page review captures via headless Chrome: `node tools/fullcap.mjs <url> <out.png> [w] [h]`
-- `DESIGN.md` + `.impeccable/design.json` — the Flor Fuerte design system (One Buy Colour, Rose Field, Real Material), with values checked against `theme.css` and `core.css` on 2026-12-02
-- `shared/brand/rose.webp`, `rose-small.webp` — roses lifted from the client logo (black backing keyed out); `logo-lockup.webp` includes the logo's own tagline (light grounds only). `rose-small` and `logo-lockup` are unused now but kept as brand assets
+- **Pages (the live site):** `index.html` (home), `shop.html` (filters, `?cat=`) and `product.html?id=<id>`.
+- **`4-flor-fuerte/`:**
+  - `theme.css` sets the tokens and the whole look.
+  - Redirect stubs send old `/4-flor-fuerte/*.html` links to the root pages.
+- **`shared/data/catalog.js`:** the one file to edit for stickers, EN/ES versions, packs, categories and prices. `checkoutUrl` goes here at launch.
+- **`shared/js/store.js`:** the engine. It covers:
+  - header, footer and cart dialog injection;
+  - EN/ES strings;
+  - grids, shop and product page;
+  - the cart, stored under the localStorage key `fortabella:cart:flor` (from `data-demo="flor"` on `<body>`);
+  - the fallback sticker SVG renderer.
+- **`shared/css/core.css`:** structure only. Colours and look come from `theme.css`.
+- **`shared/products/*.webp`:** the client's sticker art, one file per language version.
+- **`shared/brand/`:**
+  - Used on the site:
+    - `wordmark-720.webp`: the header logo, made from the client's wide wordmark (lettering over roses).
+    - `logo-mark.webp`: the hero and footer. It has no tagline; the motto is live text so it reads on rose and black.
+    - `rose.webp`: the logo's rose with the black backing keyed out. It sits in the hero and, faintly, behind the product image.
+    - `favicon-64.png`.
+  - Kept as brand assets but unused: `logo-full.png`, `logo-mark-720.webp`, `logo-lockup.webp` (includes the logo's own tagline; cream grounds only) and `rose-small.webp`.
+- **`tools/fullcap.mjs`:** full-page review captures via headless Chrome: `node tools/fullcap.mjs <url> <out.png> [w] [h]`.
+- **Design docs:** `DESIGN.md` and `.impeccable/design.json` hold the Flor Fuerte design system. `.impeccable/config.json` holds the design-checker ignores.
 
 Static HTML, no build step. Preview: `python3 -m http.server 8850` from this folder, or the
 `fortabella` entry in `.claude/launch.json`. Pages need a server (query strings, localStorage).
 
 ## Rules
 
-- **Stickers are the client's real designs** (`shared/products/*.webp`, originals in `source/client/`, not in git). Bilingual designs are one product with `versions` (en/es); the product page has a version picker and cart lines store the version. Products without an image still fall back to the drawn SVG `art` renderer.
-- **Sample data:** prices ($4.50 / $12 pack), sizes, finishes and descriptions are placeholders. Confirm with the client. No invented reviews, customer counts, shipping promises or press.
-- **Checkout** is not wired: the cart's Checkout button shows a "connects at launch" note until `checkoutUrl` is set.
-- Logo is a brand asset: keep its gold bevel and black outline as supplied; never recolour it.
-- Montserrat is used only inside sticker art (matches the logo tagline); UnifrakturMaguntia stands in for the logo's Old English lettering on stickers.
+- **Stickers are the client's real designs.** The originals are in `source/client/`, which is not in git.
+  - A bilingual design is one product with `versions` (en/es). The product page has a version picker, and cart lines store the version.
+  - A product without an image falls back to the drawn SVG `art` renderer.
+- **Sample data:** prices ($4.50 per single, $15 for the Starter Pack), sizes, finishes and descriptions are placeholders. Confirm them with the client. No invented reviews, customer counts, shipping promises or press.
+- **Spanish copy:** the Spanish versions of the client's homepage copy are our translation and await the client's review.
+- **Checkout is not wired.** Until `checkoutUrl` is set, the cart's Checkout button shows the "checkout opens when the shop launches" note.
+- **Logo:** use it exactly as supplied (gold bevel, black outline) and never recolour it. The rose cut-out follows the same rule. The hero rose stays still, by client request.
+- **Buy colour:** rose on cream, gold on rose. "Added" is olive. See `DESIGN.md`.
+- **Sticker-art fonts:** Montserrat and UnifrakturMaguntia are loaded only for the fallback sticker art. Montserrat matches the logo tagline; UnifrakturMaguntia stands in for the logo's Old English lettering. Neither is a UI font, and both are allowed in the design checker.
 
 ## Deploy
 
-- Own git repo → `getsumactright/fortabella` (public; listed in the umbrella `.gitignore`).
-- Live: https://fortabellashop.com (GitHub Pages, `main` branch root, custom domain via `CNAME`; all pages `noindex`)
-- DNS lives in Cloudflare (zone fortabellashop.com): four A records on `@` to 185.199.108-111.153 and `www` CNAME to getsumactright.github.io, all **DNS only** (grey cloud) so GitHub can issue and renew the HTTPS certificate. Product image paths in `catalog.js` are written `../shared/...`; `store.js` resolves them against its own folder, so pages at any depth work. Pushing to `main` redeploys in about 30 seconds.
-- Not in git: `source/client/` (client originals), `.taste-skill/`, `.impeccable/review/` and other local tool output.
+- **Repo:** its own git repo, `getsumactright/fortabella`. It is public and listed in the umbrella `.gitignore`.
+- **Hosting:** https://fortabellashop.com, on GitHub Pages from the `main` branch root, with the custom domain set by `CNAME`. All pages are `noindex`. Pushing to `main` redeploys in about 30 seconds.
+- **DNS:** Cloudflare (zone fortabellashop.com).
+  - Four A records on `@` point to 185.199.108-111.153.
+  - `www` is a CNAME to getsumactright.github.io.
+  - All records are **DNS only** (grey cloud) so GitHub can issue and renew the HTTPS certificate.
+- **Image paths:** product images in `catalog.js` are written `../shared/...`. `store.js` resolves them against its own folder, so pages at any depth work.
+- **Asset versions:** all three root pages load `theme.css`, `core.css`, `catalog.js` and `store.js` with one shared `?v=` query. Bump it on every page whenever any of those files changes.
+- **Not in git:** `source/client/` (client originals), `.taste-skill/`, `.impeccable/review/` and other local tool output.
