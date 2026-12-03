@@ -28,6 +28,12 @@
         "value": "montserrat",
         "createdAt": "2026-11-25T17:31:54.174Z",
         "reason": "Claude: Montserrat 800 is loaded only to letter the stand-in sticker SVG art, matching the logo tagline; DESIGN.md records it as sticker-art-only, not a UI face"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "unifrakturmaguntia",
+        "createdAt": "2026-12-03T01:02:27.339Z",
+        "reason": "Claude: UnifrakturMaguntia is loaded only to letter the drawn fallback sticker SVG art (stand-in for the logo's Old English lettering); DESIGN.md records it as sticker-art-only, not a UI face"
       }
     ]
   }

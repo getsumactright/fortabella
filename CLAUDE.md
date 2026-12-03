@@ -16,7 +16,7 @@ git tag `pitch-demos`. Product brief: `PRODUCT.md`; design system: `DESIGN.md`.
 - `shared/css/core.css` — structure; `4-flor-fuerte/theme.css` sets the tokens and the look
 - `shared/brand/` — `logo-full.png` (from the client's `Logo_transparent.tiff`), `logo-mark.webp` (no tagline; tagline is set as live text so it reads on dark grounds), `logo-mark-720.webp` (nav), `favicon-64.png`
 - `tools/fullcap.mjs` — full-page review captures via headless Chrome: `node tools/fullcap.mjs <url> <out.png> [w] [h]`
-- `DESIGN.md` + `.impeccable/design.json` — the design system (One Buy Colour, One Field, Real Material); it still describes all four pitch directions, and only Flor Fuerte's section applies now
+- `DESIGN.md` + `.impeccable/design.json` — the Flor Fuerte design system (One Buy Colour, Rose Field, Real Material), with values checked against `theme.css` and `core.css` on 2026-12-02
 - `shared/brand/rose.webp`, `rose-small.webp` — roses lifted from the client logo (black backing keyed out); `logo-lockup.webp` includes the logo's own tagline (light grounds only). `rose-small` and `logo-lockup` are unused now but kept as brand assets
 
 Static HTML, no build step. Preview: `python3 -m http.server 8850` from this folder, or the
