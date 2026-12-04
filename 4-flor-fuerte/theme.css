@@ -55,6 +55,9 @@ h1, h2, h3, .cart__title { font-family: var(--font-display); font-weight: 400; l
 .hero__sub { margin-top: 18px; max-width: 44ch; font-size: clamp(17px, 1.35vw, 19px); color: #ffe3dc; }
 .hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .hero__actions .btn { min-height: 56px; padding: 0 32px; }
+/* Instagram link: third hero action, same cream underlined link as the Starter Pack, with a line icon */
+.hero__ig { display: inline-flex; align-items: center; gap: 8px; }
+.hero__ig .icon { width: 20px; height: 20px; }
 .bloom-stage { position: relative; aspect-ratio: 1; width: min(640px, 100%); justify-self: center; display: grid; place-items: center; }
 .bloom { position: absolute; inset: -14%; width: 128%; height: 128%; }
 .bloom-pick { position: relative; z-index: 1; display: grid; justify-items: center; gap: 12px; text-align: center; }

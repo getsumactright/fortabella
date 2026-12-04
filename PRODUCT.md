@@ -32,8 +32,8 @@ Bilingual fitness designs with cultura, motivation and personality, because bein
   - Three singles come in English and Spanish versions; Cafecito y Kettlebells has one version.
   - Categories: Gym & glam, Coffee & companions, Packs.
 - **Growth:** the site must scale to more collections, packs, bundles and categories without a redesign.
-- **Live site:** https://fortabellashop.com. Every page is still `noindex`, so it is kept out of search until launch.
-- **Instagram:** @fortabellastickers.
+- **Live site:** https://fortabellashop.com. The home, shop and product pages are open to search engines since launch (2026-12-03).
+- **Instagram:** @fortabellashop.
 - **Design direction:** Flor Fuerte, chosen by the client on 2026-11-30 and described in `DESIGN.md`. It is the only direction on the site. The earlier pitch directions were retired on 2026-12-02 and are preserved at the git tag `pitch-demos`.
 
 ## Capabilities and Constraints

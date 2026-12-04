@@ -26,7 +26,7 @@ window.FORTABELLA = {
   // free-shipping line. After changing these, run tools/stripe-sync.mjs --apply, copy
   // the shipping lines it prints into stripe/wrangler.toml and redeploy the Worker.
   shipping: { flat: 1.5, freeOver: 20 },
-  instagram: "https://www.instagram.com/fortabellastickers",
+  instagram: "https://www.instagram.com/fortabellashop",
 
   // Reassurance shown under the buy button and in the cart.
   // Confirmed by the client for launch (2026-12-03).

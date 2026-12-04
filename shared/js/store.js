@@ -101,7 +101,7 @@
       "product.crumbs": "Breadcrumb",
       "foot.nav": "Footer",
       "foot.owned": "Latina-owned, bilingual, made for women who train.",
-      "foot.follow": "Follow @fortabellastickers",
+      "foot.follow": "Follow @fortabellashop",
       "motto.en": "Strength is beauty",
       "motto.es": "La fortaleza es belleza"
     },
@@ -176,7 +176,7 @@
       "product.crumbs": "Ruta",
       "foot.nav": "Pie de página",
       "foot.owned": "De una Latina, bilingüe, hecho para mujeres que entrenan.",
-      "foot.follow": "Síguenos @fortabellastickers",
+      "foot.follow": "Síguenos @fortabellashop",
       "motto.en": "Strength is beauty",
       "motto.es": "La fortaleza es belleza"
     }

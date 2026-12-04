@@ -178,7 +178,7 @@ Montserrat 800 and UnifrakturMaguntia are loaded only for the drawn SVG sticker 
 The page is a single centred column, max width 1360px, with a fluid gutter of clamp(16px, 3.2vw, 40px). The sticky header is 76px tall (64px under 560px) on a three-column grid: logo, centred nav, then the language and cart buttons. On the home page the header sits on rose and the nav logo stays hidden while the hero is in view. Once the hero scrolls away (`.past-hero`), the header returns to cream and the logo appears.
 
 ### Home (`index.html`)
-1. **Hero.** A rose field, min-height 100svh minus the header. On the left: the logo mark, title, sub, and two actions: an outline-light "Shop stickers" and a light link to the Starter Pack. On the right: the logo's rose at its native 430px width, with one featured sticker tilted -6deg at its lower right. That sticker carries a black pill tag holding its name, price and a gold Add. On phones the hero stacks in this order: logo, title, rose and sticker, sub, then actions, so a sticker and its Add are on the first screen.
+1. **Hero.** A rose field, min-height 100svh minus the header. On the left: the logo mark, title, sub, and three actions: an outline-light "Shop stickers", a light link to the Starter Pack, and a light Instagram link (line icon plus "Follow Us @FortabellaShop" / "Síguenos @FortabellaShop"). On phones the Instagram link wraps to its own centred line. On the right: the logo's rose at its native 430px width, with one featured sticker tilted -6deg at its lower right. That sticker carries a black pill tag holding its name, price and a gold Add. On phones the hero stacks in this order: logo, title, rose and sticker, sub, then actions, so a sticker and its Add are on the first screen.
 2. **Favourites.** Four singles in a row on cream, two-up under 1000px. Card wells have 28px corners that morph to a circle on hover.
 3. **Vow band.** A black field. The two-line Gloock statement ("Fuerte / y Fabulosa") sits beside two paragraphs, all aligned to the bottom.
 4. **Collections.** A rose field holding a two-up row of category stickers, tilted -6deg and 5deg. Each has its Gloock name and a count in words. These are stickers on the field, not cards.
@@ -235,6 +235,7 @@ A segmented pill (`.seg`) on `--surface-2` with EN and ES options. The pressed o
 
 ### Navigation
 The header is sticky on `--head-bg`. Nav links are weight 500 with a 2px underline that scales in from the left on hover and for the current page. The language and cart buttons are 44px tall and tint on hover with `--hover-tint`.
+
 
 The cart count is a 24px badge that bumps when an item is added. It is rose on cream and gold on the home hero.
 

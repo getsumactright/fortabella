@@ -1,7 +1,7 @@
 # Fortabella
 
 Latina-owned, bilingual (EN/ES) sticker shop for women who love fitness. Motto: "Strength is
-beauty / La fortaleza es belleza". Instagram @fortabellastickers. Live at
+beauty / La fortaleza es belleza". Instagram @fortabellashop. Live at
 https://fortabellashop.com.
 
 The site is one design, **Flor Fuerte**: the logo's own crimson rose on fields of rose, with
@@ -53,6 +53,7 @@ Static HTML, no build step. Preview: `python3 -m http.server 8850` from this fol
   - Never put a Stripe key in the repo or in chat. The Worker's key is a Cloudflare secret, and the sync script reads it from the environment.
 - **Logo:** use it exactly as supplied (gold bevel, black outline) and never recolour it. The rose cut-out follows the same rule. The hero rose stays still, by client request.
 - **Buy colour:** rose on cream, gold on rose. "Added" is olive. See `DESIGN.md`.
+- **Hero Instagram link:** "Follow Us @FortabellaShop" (ES "Síguenos @FortabellaShop", key `hero.follow`) is the third hero action in `index.html`, after the Starter Pack link (`.hero__ig` in `theme.css`). Its link is hard-coded there, separate from `instagram` in `catalog.js`, so change both if the handle changes.
 - **Sticker-art fonts:** Montserrat and UnifrakturMaguntia are loaded only for the fallback sticker art. Montserrat matches the logo tagline; UnifrakturMaguntia stands in for the logo's Old English lettering. Neither is a UI font, and both are allowed in the design checker.
 
 ## Deploy
