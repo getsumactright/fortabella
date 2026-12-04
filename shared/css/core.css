@@ -354,3 +354,16 @@ img.sticker { object-fit: contain; filter: none; }
 /* free-shipping progress in the cart foot */
 .cart__ship { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
 .cart__ship .icon { width: 18px; height: 18px; flex: none; }
+/* Narrow phones: once the logo is in the bar, "Our story" ran under the language button below 375px. Tighten the bar in two steps. */
+@media (max-width: 389px) {
+  .site-head__inner { column-gap: 8px; padding-inline: 12px; }
+  .site-nav ul { gap: 10px; }
+  .cart-btn { gap: 4px; }
+}
+@media (max-width: 359px) {
+  .site-head__inner { column-gap: 6px; }
+  .site-nav ul { gap: 8px; }
+  .brand { width: 72px; }
+  .lang-btn .icon { display: none; }
+  .cart-btn { padding: 0 4px; }
+}

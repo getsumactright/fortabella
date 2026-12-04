@@ -272,6 +272,8 @@ dialog.cart .cart__pending { background: var(--rose-deep); color: var(--ground);
 @media (max-width: 560px) {
   .hero__title { font-size: 32px; max-width: 14ch; }
   .petals__list .cat__art { width: min(160px, 80%); }
+  /* names shrink on the narrowest phones so a long word ("companions") fits its column; a word that still can't fit breaks rather than spilling off-screen */
+  .petals__list .cat__name { font-size: min(28px, 7.2vw); overflow-wrap: break-word; max-width: 100%; }
 }
 .grid--shop .p-card[data-cat="packs"] .p-card__seg, .grid--shop .p-card[data-cat="packs"] .p-card__add { justify-self: start; width: auto; }
 .grid--shop .p-card[data-cat="packs"] .p-card__add { min-width: 200px; }

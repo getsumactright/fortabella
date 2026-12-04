@@ -199,6 +199,8 @@ The page is a single centred column, max width 1360px, with a fluid gutter of cl
 - **860px:** the product page stacks.
 - **700px:** the shop pack card stacks.
 - **560px:** phone layout (64px header, 16px body, two-up grids, full-width card Add, header button labels screen-reader only).
+- **389px:** the header tightens (12px side padding, 8px column gap, 10px nav gap) so "Our story" / "Nosotras" clears the language button once the logo is in the bar.
+- **359px:** the header logo drops to 72px, the language button shows only "EN"/"ES" (no globe), and gaps tighten again. Home collection names shrink with the screen (`min(28px, 7.2vw)`) so "Coffee & companions" fits its column.
 
 ## Elevation & Depth
 
