@@ -529,7 +529,7 @@
       '<a class="p-card__media" href="' + href + '" tabindex="-1" aria-hidden="true">' + art(p, "", ver) + "</a>" +
       '<div class="p-card__info">' +
       "<" + h + ' class="p-card__name"><a href="' + href + '">' + n + "</a></" + h + ">" +
-      '<p class="p-card__meaning">' + esc(sub) + "</p>" +
+      (sub ? '<p class="p-card__meaning">' + esc(sub) + "</p>" : "") +
       '<p class="p-card__meta"><span class="p-card__price">' + money(p.price) + '</span><span class="p-card__cat">' + esc(cat ? L(cat.name) : "") + "</span></p>" +
       "</div>" + seg +
       '<button class="btn p-card__add" type="button" data-add="' + p.id + '"' + (ver ? ' data-ver="' + ver + '"' : "") + ' aria-label="' + t("add.aria", { name: n }) + '">' + ICON.plus + '<span>' + t("add") + "</span></button></li>";
@@ -649,7 +649,7 @@
       '<li><span aria-current="page" data-pdp-crumb>' + n + "</span></li></ol></nav>" +
       '<article class="pdp"><div class="pdp__media" data-pdp-media>' + art(p, "sticker--hero", vid) + "</div>" +
       '<div class="pdp__info"><h1 class="pdp__name" data-pdp-name>' + n + "</h1>" +
-      (isPack(p) ? "" : '<p class="pdp__meaning"><span>' + t("product.translation") + '</span> <span data-pdp-meaning>' + esc(meaningOf(p, vid)) + "</span></p>") +
+      (isPack(p) || !meaningOf(p, vid) ? "" : '<p class="pdp__meaning"><span>' + t("product.translation") + '</span> <span data-pdp-meaning>' + esc(meaningOf(p, vid)) + "</span></p>") +
       '<p class="pdp__price">' + money(p.price) + (save ? ' <span class="pdp__save">' + t("product.save", { amount: money(save) }) + "</span>" : "") + "</p>" +
       '<div class="pdp__buyzone">' + verPicker +
       '<div class="pdp__buy"><div class="qty qty--lg" role="group" aria-label="' + t("product.qty") + '">' +

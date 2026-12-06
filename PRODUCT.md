@@ -28,9 +28,10 @@ Bilingual fitness designs with cultura, motivation and personality, because bein
 
 ## Operating Context
 
-- **Stage:** a small launch catalog of four single stickers and a four-sticker Starter Pack.
-  - Three singles come in English and Spanish versions; Cafecito y Kettlebells has one version.
-  - Categories: Gym & glam, Coffee & companions, Packs.
+- **Stage:** a small catalog of five single stickers and a four-sticker Starter Pack.
+  - Three singles come in English and Spanish versions; Cafecito y Kettlebells and Fortabella Signature have one version.
+  - Categories: Gym & glam, Coffee & companions, Fortabella Signature, Packs.
+  - The Starter Pack is still the original four designs.
 - **Growth:** the site must scale to more collections, packs, bundles and categories without a redesign.
 - **Live site:** https://fortabellashop.com. The home, shop and product pages are open to search engines since launch (2026-12-03).
 - **Instagram:** @fortabellashop.
@@ -61,6 +62,7 @@ Bilingual fitness designs with cultura, motivation and personality, because bein
   - Cafecito y Kettlebells
   - I Love Pets and Heavy Sets / Patitas y Pesas
   - I Love Lipstick and Lifting / Amo el Labial y Levantar Pesas
+- **Fortabella Signature** (added 2026-12-05): the logo with its motto as a 3 x 2 in sticker, $4.50, in its own Fortabella Signature category. Spanish name "La Fortaleza Es Belleza". Name, price, size and category from the client; the description is ours, written from the art.
 - **Wordmark:** a wide wordmark was also supplied. It is the header logo.
 - **Copy:** the client supplied the homepage copy, applied 2026-12-02: the hero line, the "Fuerte y Fabulosa" brand story and "Motivation that sticks!".
 - **What doesn't exist:** no prices, reviews, testimonials, customer counts, shipping promises or press. Do not make them up. Prices come only from `catalog.js` and Stripe.

@@ -181,7 +181,7 @@ The page is a single centred column, max width 1360px, with a fluid gutter of cl
 1. **Hero.** A rose field, min-height 100svh minus the header. On the left: the logo mark, title, sub, and three actions: an outline-light "Shop stickers", a light link to the Starter Pack, and a light Instagram link (line icon plus "Follow Us @FortabellaShop" / "Síguenos @FortabellaShop"). On phones the Instagram link wraps to its own centred line. On the right: the logo's rose at its native 430px width, with one featured sticker tilted -6deg at its lower right. That sticker carries a black pill tag holding its name, price and a gold Add. On phones the hero stacks in this order: logo, title, rose and sticker, sub, then actions, so a sticker and its Add are on the first screen.
 2. **Favourites.** Four singles in a row on cream, two-up under 1000px. Card wells have 28px corners that morph to a circle on hover.
 3. **Vow band.** A black field. The two-line Gloock statement ("Fuerte / y Fabulosa") sits beside two paragraphs, all aligned to the bottom.
-4. **Collections.** A rose field holding a two-up row of category stickers, tilted -6deg and 5deg. Each has its Gloock name and a count in words. These are stickers on the field, not cards.
+4. **Collections.** A rose field holding a centred, wrapping row of category stickers (three across from tablet up, two on phones, a last odd one centred), tilted -6deg and 5deg. Each has its Gloock name and a count in words. These are stickers on the field, not cards.
 5. **Story and pack.** "Motivation that sticks!" copy beside the Starter Pack card (surface, 28px corners, art beside title, savings line, price and rose Add).
 
 ### Shop (`shop.html`)

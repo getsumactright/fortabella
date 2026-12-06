@@ -39,6 +39,7 @@ window.FORTABELLA = {
   categories: [
     { id: "glam",  name: { en: "Gym & glam",          es: "Gym y glamour" } },
     { id: "vida",  name: { en: "Coffee & companions", es: "Cafecito y compañía" } },
+    { id: "fortabella", name: { en: "Fortabella Signature", es: "Fortabella Signature" } },
     { id: "packs", name: { en: "Packs",               es: "Paquetes" } }
   ],
 
@@ -107,6 +108,21 @@ window.FORTABELLA = {
         es: "Un labial rojo con estuche de flores junto a un par de mancuernas de 25 lb. Glamour y fuerza, las dos."
       },
       specs: { size: "3 in", finish: { en: "Waterproof vinyl", es: "Vinil a prueba de agua" } }
+    },
+    {
+      // added 2026-12-05: the logo as a sticker; price, names, size and category from the client.
+      // No `meaning`: the name isn't a translation, so cards and the product page skip that line.
+      id: "fortabella-signature",
+      name: { en: "Fortabella Signature", es: "La Fortaleza Es Belleza" },
+      category: "fortabella",
+      price: 4.5,
+      featured: true,
+      image: "../shared/products/fortabella-signature.webp",
+      description: {
+        en: "The Fortabella logo: cream Old English lettering edged in gold, crimson wild roses and gold filigree, over the motto Strength is beauty, La fortaleza es belleza.",
+        es: "El logo de Fortabella: letras góticas color crema con borde dorado, rosas silvestres carmesí y filigrana dorada, sobre el lema Strength is beauty, La fortaleza es belleza."
+      },
+      specs: { size: "3 x 2 in", finish: { en: "Waterproof vinyl", es: "Vinil a prueba de agua" } }
     },
     {
       id: "paquete-inicial",

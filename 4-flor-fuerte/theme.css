@@ -294,3 +294,11 @@ dialog.cart .cart__pending { background: var(--rose-deep); color: var(--ground);
   .thanks { min-height: 0; }
   .thanks__title { font-size: 34px; }
 }
+
+/* ---------- collections row (2026-12-05): a third collection arrived ---------- */
+/* a centred wrapping row: three across from tablet up, two on phones; a last odd one sits centred */
+.petals__list { --petal-gap: clamp(16px, 3vw, 48px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--petal-gap); }
+.petals__list > .cat { flex: 0 1 calc((100% - 2 * var(--petal-gap)) / 3); min-width: 0; }
+@media (max-width: 560px) {
+  .petals__list > .cat { flex-basis: calc((100% - var(--petal-gap)) / 2); }
+}
