@@ -31,7 +31,7 @@ window.FORTABELLA = {
   // Reassurance shown under the buy button and in the cart.
   // Confirmed by the client for launch (2026-12-03).
   trust: [
-    { en: "Ships in a padded envelope", es: "Se envía en sobre acolchado" },
+    { en: "Carefully packaged for safe delivery", es: "Empacado con cuidado para una entrega segura" },
     { en: "Waterproof vinyl, made for your water bottle", es: "Vinil a prueba de agua, hecho para tu botella" },
     { en: "From a Latina-owned shop", es: "De una tienda de una Latina" }
   ],
